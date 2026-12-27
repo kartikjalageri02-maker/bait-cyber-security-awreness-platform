@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>BAIT — Before you Act, Investigate & Think</title>
+  <meta name="theme-color" content="#1E3A8A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="BAIT" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --navy: #1E3A8A;
+      --navy-soft: #EFF6FF;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #E2E8F0;
+      --danger-bg: #FEF2F2;
+      --danger-text: #991B1B;
+      --danger-border: #FECACA;
+      --warn-bg: #FFFBEB;
+      --warn-text: #92400E;
+      --safe-bg: #F0FDF4;
+      --safe-text: #166534;
+      --shadow-3d: 0 12px 28px -8px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+      --shadow-float: 0 18px 36px -10px rgba(30, 58, 138, 0.28);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, sans-serif; }
+
+    body {
+      background: #E2E8F0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+      color: var(--text);
+    }
+
+    /* Mobile Frame */
+    .phone-frame {
+      width: 100%;
+      max-width: 400px;
+      height: 820px;
+      background: var(--bg);
+      border-radius: 40px;
+      border: 10px solid #0F172A;
+      box-shadow: 0 30px 60px -15px rgba(15, 23, 42, 0.35);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    @media (max-width: 520px), (display-mode: standalone) {
+      body {
+        background: var(--bg);
+        padding: 0;
+        align-items: stretch;
+      }
+      .phone-frame {
+        max-width: 100%;
+        height: 100dvh;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+      }
+      .status-bar { display: none; }
+    }
+
+    /* Status Bar */
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 24px 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    /* Top App Bar */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px 14px;
+      background: var(--bg);
+    }
+    .brand-title { font-size: 24px; font-weight: 800; color: var(--navy); letter-spacing: -0.5px; }
+    .brand-sub { font-size: 12px; color: var(--muted); font-weight: 500; }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.04);
+      transition: transform 0.15s ease;
+    }
+    .icon-btn:active { transform: scale(0.94); }
+
+    /* Scrollable View Container */
+    .content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 6px 20px 110px;
+      scroll-behavior: smooth;
+    }
+    .content::-webkit-scrollbar { display: none; }
+
+    .view { display: none; animation: fadeSlide 0.28s ease; }
+    .view.active { display: block; }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Floating 3D Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-3d);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card-clickable { cursor: pointer; }
+    .card-clickable:hover { transform: translateY(-2px); }
+    .card-clickable:active { transform: scale(0.98); }
+
+    .card-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      color: var(--navy);
+    }
+    .card-title { font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .card-desc { font-size: 14px; color: var(--muted); line-height: 1.45; }
+
+    /* Alert / Result Badges */
+    .alert-box {
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-top: 12px;
+      font-size: 14px;
+      line-height: 1.45;
+      border: 1px solid transparent;
+    }
+    .alert-danger { background: var(--danger-bg); color: var(--danger-text); border-color: var(--danger-border); }
+    .alert-warn { background: var(--warn-bg); color: var(--warn-text); border-color: #FDE68A; }
+    .alert-safe { background: var(--safe-bg); color: var(--safe-text); border-color: #BBF7D0; }
+
+    /* Forms & Buttons */
+    textarea, input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+      margin-top: 8px;
+    }
+    textarea:focus, input:focus, select:focus { border-color: var(--navy); background: #fff; }
+
+    .btn {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: none;
+      background: var(--navy);
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 12px;
+      box-shadow: 0 6px 16px rgba(30, 58, 138, 0.2);
+      transition: transform 0.15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
+    .btn-outline {
+      background: var(--card);
+      color: var(--navy);
+      border: 1px solid var(--border);
+      box-shadow: none;
+    }
+
+    /* Toggle Switch */
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .toggle-row:last-child { border-bottom: none; }
+    .switch {
+      position: relative;
+      width: 46px;
+      height: 26px;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; margin: 0; }
+    .slider {
+      position: absolute; cursor: pointer; inset: 0;
+      background: #CBD5E1; border-radius: 26px; transition: 0.25s;
+    }
+    .slider:before {
+      content: ""; position: absolute; height: 20px; width: 20px;
+      left: 3px; bottom: 3px; background: white; border-radius: 50%; transition: 0.25s;
+    }
+    input:checked + .slider { background: var(--navy); }
+    input:checked + .slider:before { transform: translateX(20px); }
+
+    /* Floating AI Mic Button */
+    .fab-container {
+      position: absolute;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      z-index: 20;
+    }
+    .fab-mic {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #FFFFFF;
+      border: 4px solid #FFFFFF;
+      box-shadow: var(--shadow-float);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .fab-mic:active { transform: scale(0.92); }
+    .fab-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      background: rgba(248, 250, 252, 0.9);
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+
+    /* Lesson Pill */
+    .pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: var(--navy-soft);
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .chat-bubble {
+      padding: 12px 14px;
+      border-radius: 16px;
+      font-size: 14px;
+      line-height: 1.45;
+      margin-bottom: 10px;
+      max-width: 90%;
+      white-space: pre-line;
+    }
+    .chat-ai { background: var(--card); border: 1px solid var(--border); color: var(--text); border-bottom-left-radius: 4px; }
+    .chat-user { background: var(--navy); color: #fff; margin-left: auto; border-bottom-right-radius: 4px; }
+  </style>
+</head>
+<body>
+
+<div class="phone-frame">
+  <!-- Status Bar -->
+  <div class="status-bar">
+    <span id="clockLabel">12:39</span>
+    <span>5G • 94%</span>
+  </div>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div style="display:flex; align-items:center; gap:10px;">
+      <button id="backBtn" class="icon-btn" style="display:none;" onclick="navigate('home')" aria-label="Back">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div>
+        <div class="brand-title" id="headerTitle">BAIT</div>
+        <div class="brand-sub" id="headerSub" data-i18n="tagline">Before you Act, Investigate &amp; Think</div>
+      </div>
+    </div>
+    <button class="icon-btn" onclick="navigate('settings')" aria-label="Settings">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
+  </div>
+
+  <!-- Main Scroll Content -->
+  <div class="content">
+
+    <!-- 1. HOME SCREEN (4 Large Floating Cards) -->
+    <div id="view-home" class="view active">
+      <div class="card card-clickable" onclick="navigate('messages')">
+        <div class="card-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div class="card-title" data-i18n="msgTitle">Message Protection</div>
+        <div class="card-desc" data-i18n="msgDesc">Check suspicious SMS and see simple safety warnings.</div>
+      </div>
+
+      <div class="card card-clickable" onclick="navigate('calls')">
+        <div class="card-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <div class="card-title" data-i18n="callTitle">Caller Safety</div>
+        <div class="card-desc" data-i18n="callDesc">Identify suspected spam calls and view caller reputation.</div>
+      </div>
+
+      <div class="card card-clickable" onclick="navigate('voice')">
+        <div class="card-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+        </div>
+        <div class="card-title" data-i18n="voiceTitle">Talk to BAIT</div>
+        <div class="card-desc" data-i18n="voiceDesc">Ask questions out loud in English, Kannada, or Hindi.</div>
+      </div>
+
+      <div class="card card-clickable" onclick="navigate('learn')">
+        <div class="card-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        </div>
+        <div class="card-title" data-i18n="learnTitle">Learn &amp; Practice</div>
+        <div class="card-desc" data-i18n="learnDesc">Try safe lessons on OTP, UPI, QR, and fake job scams.</div>
+      </div>
+    </div>
+
+    <!-- 2. MESSAGE PROTECTION SCREEN -->
+    <div id="view-messages" class="view">
+      <div class="card">
+        <div class="card-title" data-i18n="checkMsgTitle">Check a Message</div>
+        <div class="card-desc" data-i18n="checkMsgDesc">Paste any SMS below to inspect it with BAIT.</div>
+        <textarea id="smsInput" rows="4" oninput="scheduleAutoScan()" placeholder="Paste message here... e.g. Urgent! Your bank account is blocked. Update KYC at bit.ly/demo-bank"></textarea>
+        <button class="btn" id="analyzeBtn" onclick="analyzeSmsUI()" data-i18n="analyzeBtn">Analyze Message</button>
+        <div id="smsResult"></div>
+      </div>
+
+      <div class="card" id="recentAlertCard">
+        <div class="pill">Recent Alert</div>
+        <div class="card-title" style="font-size:16px;" id="recentAlertSender">No alerts yet</div>
+        <div class="alert-box alert-safe" id="recentAlertBody">
+          Messages you inspect will appear here. Auto-scan runs automatically when SMS Protection is enabled.
+        </div>
+        <button class="btn btn-outline" onclick="window.location.href='simulator.html'">Open Virtual Phone &amp; SMS Simulator</button>
+      </div>
+    </div>
+
+    <!-- 3. CALLER SAFETY SCREEN -->
+    <div id="view-calls" class="view">
+      <div class="card">
+        <div class="card-title" data-i18n="lookupTitle">Lookup Phone Number</div>
+        <div class="card-desc">Check available reputation data before calling back.</div>
+        <input type="text" id="phoneInput" placeholder="Enter number (e.g. +91 9876543210 or 1600123456)" />
+        <button class="btn" id="callerBtn" onclick="checkCallerUI()">Check Number</button>
+        <div id="callerResult"></div>
+      </div>
+
+      <div class="card">
+        <div class="pill">Live Screening Status</div>
+        <div class="card-title" style="font-size:16px;" id="screeningTitle">Ready</div>
+        <div class="card-desc" id="screeningDesc" style="margin-top:4px;">BAIT checks authorized caller sources and TRAI 140/1600 series without fabricating identities or report counts.</div>
+        <div id="screeningMeta" style="margin-top:10px; font-size:13px; color:var(--muted);">
+          • <strong>Action:</strong> Unknown numbers are never auto-blocked
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. AI VOICE ASSISTANT SCREEN -->
+    <div id="view-voice" class="view">
+      <div class="card">
+        <div class="card-title" data-i18n="askBaitTitle">Ask BAIT Safely</div>
+        <div class="card-desc">Tap a quick question, type below, or use the microphone button.</div>
+        <div style="display:flex; flex-direction:column; gap:8px; margin-top:12px;">
+          <button class="btn btn-outline" style="margin-top:0; text-align:left;" onclick="askBait('What is an OTP scam?')">"What is an OTP scam?"</button>
+          <button class="btn btn-outline" style="margin-top:0; text-align:left;" onclick="askBait('A caller is asking for my bank details. What should I do?')">"A caller is asking for my bank details..."</button>
+          <button class="btn btn-outline" style="margin-top:0; text-align:left;" onclick="askBait('Is this message fake?')">"Is this message fake?"</button>
+        </div>
+        <input type="text" id="chatInput" placeholder="Ask any question..." onkeydown="if(event.key==='Enter'){sendTypedQuestion();}" />
+        <button class="btn" onclick="sendTypedQuestion()">Send Question</button>
+      </div>
+
+      <div id="chatLog" style="display:flex; flex-direction:column;">
+        <div class="chat-bubble chat-ai">Hello! I am BAIT. I will never ask for your password, PIN, or OTP. How can I help keep you safe today?</div>
+      </div>
+    </div>
+
+    <!-- 5. LEARN & PRACTICE SCREEN -->
+    <div id="view-learn" class="view">
+      <div class="card">
+        <div class="pill">Interactive Simulation</div>
+        <div class="card-title" id="simTitle">Loading...</div>
+        <div class="alert-box alert-warn" id="simBody" style="margin-top:8px;">Loading practice scenario...</div>
+        <div class="card-desc" id="simQuestion" style="margin-top:12px; font-weight:600; color:var(--text);"></div>
+        <div id="simOptions"></div>
+        <div id="lessonFeedbackBox"></div>
+      </div>
+
+      <div id="learnGuides"></div>
+    </div>
+
+    <!-- 6. SETTINGS SCREEN -->
+    <div id="view-settings" class="view">
+      <div class="card">
+        <div class="card-title" data-i18n="settingsTitle">Protection &amp; Language</div>
+        <div class="toggle-row">
+          <div>
+            <div style="font-weight:600; font-size:15px;">SMS Protection</div>
+            <div style="font-size:12px; color:var(--muted);">Automatically scan pasted or shared messages</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="smsProtectionToggle" checked /><span class="slider"></span></label>
+        </div>
+        <div class="toggle-row">
+          <div>
+            <div style="font-weight:600; font-size:15px;">Read Alerts Aloud</div>
+            <div style="font-size:12px; color:var(--muted);">Speak safety warnings clearly</div>
+          </div>
+          <label class="switch"><input type="checkbox" checked id="ttsToggle" /><span class="slider"></span></label>
+        </div>
+        <div style="padding-top:14px;">
+          <label style="font-weight:600; font-size:14px;">Language</label>
+          <select id="langSelect" onchange="changeLanguage(this.value)">
+            <option value="en">English</option>
+            <option value="kn">ಕನ್ನಡ (Kannada)</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+            <option value="ta">தமிழ் (Tamil)</option>
+            <option value="te">తెలుగు (Telugu)</option>
+            <option value="bn">বাংলা (Bengali)</option>
+            <option value="mr">मराठी (Marathi)</option>
+            <option value="gu">ગુજરાતી (Gujarati)</option>
+            <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+            <option value="ml">മലയാളം (Malayalam)</option>
+            <option value="es">Español</option>
+            <option value="fr">Français</option>
+            <option value="ar">العربية (Arabic)</option>
+          </select>
+        </div>
+        <div style="padding-top:14px;">
+          <label style="font-weight:600; font-size:14px;">Alert Level</label>
+          <select id="alertLevelSelect">
+            <option value="balanced">Balanced (Recommended)</option>
+            <option value="strict">Strict (Warn on all unknown links)</option>
+          </select>
+        </div>
+        <button class="btn" id="installAppBtn" onclick="installMobileApp()">Install App on Phone</button>
+        <button class="btn btn-outline" onclick="window.location.href='simulator.html'">Open Virtual Phone &amp; SMS Simulator</button>
+        <div id="installHintBox"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Centered Floating AI Mic Button -->
+  <div class="fab-container">
+    <button class="fab-mic" id="fabMicBtn" onclick="navigate('voice'); startVoiceDemo();" aria-label="Talk to BAIT">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+    </button>
+    <div class="fab-label" id="fabLabel" data-i18n="talkLabel">Talk to BAIT</div>
+  </div>
+</div>
+
+<script>
+  const API_BASE = (location.protocol === 'http:' || location.protocol === 'https:') ? '' : 'http://127.0.0.1:8000';
+  let deferredInstallPrompt = null;
+  let autoScanTimer = null;
+  let lastCheckedMessage = '';
+  let learnData = null;
+  let currentSimIdx = 0;
+
+  const LANG_BCP47 = {
+    en: 'en-IN', kn: 'kn-IN', hi: 'hi-IN', ta: 'ta-IN', te: 'te-IN',
+    bn: 'bn-IN', mr: 'mr-IN', gu: 'gu-IN', pa: 'pa-IN', ml: 'ml-IN',
+    es: 'es-ES', fr: 'fr-FR', ar: 'ar-SA'
+  };
+
+  const translations = {
+    en: {
+      tagline: "Before you Act, Investigate & Think",
+      talkLabel: "Talk to BAIT",
+      msgTitle: "Message Protection", msgDesc: "Check suspicious SMS and see simple safety warnings.",
+      callTitle: "Caller Safety", callDesc: "Identify suspected spam calls and view caller reputation.",
+      voiceTitle: "Talk to BAIT", voiceDesc: "Ask questions out loud in English, Kannada, or Hindi.",
+      learnTitle: "Learn & Practice", learnDesc: "Try safe lessons on OTP, UPI, QR, and fake job scams.",
+      checkMsgTitle: "Check a Message", checkMsgDesc: "Paste any SMS below to inspect it with BAIT.",
+      analyzeBtn: "Analyze Message",
+      lookupTitle: "Lookup Phone Number",
+      askBaitTitle: "Ask BAIT Safely",
+      settingsTitle: "Protection & Language"
+    },
+    kn: {
+      tagline: "ನೀವು ಕಾರ್ಯನಿರ್ವಹಿಸುವ ಮೊದಲು ಪರಿಶೀಲಿಸಿ",
+      talkLabel: "BAIT ಜೊತೆ ಮಾತನಾಡಿ",
+      msgTitle: "ಸಂದೇಶ ರಕ್ಷಣೆ", msgDesc: "ಅನುಮಾನಾಸ್ಪದ SMS ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಸುರಕ್ಷತಾ ಎಚ್ಚರಿಕೆಗಳನ್ನು ನೋಡಿ.",
+      callTitle: "ಕರೆ ಸುರಕ್ಷತೆ", callDesc: "ಸ್ಪ್ಯಾಮ್ ಕರೆಗಳನ್ನು ಗುರುತಿಸಿ ಮತ್ತು ಕರೆ ಮಾಡಿದವರ ವಿವರ ತಿಳಿಯಿರಿ.",
+      voiceTitle: "BAIT ಜೊತೆ ಮಾತನಾಡಿ", voiceDesc: "ಕನ್ನಡ, ಇಂಗ್ಲಿಷ್ ಅಥವಾ ಹಿಂದಿಯಲ್ಲಿ ಪ್ರಶ್ನೆಗಳನ್ನು ಕೇಳಿ.",
+      learnTitle: "ಕಲಿಯಿರಿ ಮತ್ತು ಅಭ್ಯಾಸ ಮಾಡಿ", learnDesc: "OTP, UPI ಮತ್ತು QR ವಂಚನೆಗಳಿಂದ ಸುರಕ್ಷಿತವಾಗಿರಲು ಕಲಿಯಿರಿ.",
+      checkMsgTitle: "ಸಂದೇಶವನ್ನು ಪರಿಶೀಲಿಸಿ", checkMsgDesc: "ಪರಿಶೀಲಿಸಲು ಯಾವುದೇ SMS ಅನ್ನು ಕೆಳಗೆ ಪೇಸ್ಟ್ ಮಾಡಿ.",
+      analyzeBtn: "ಸಂದೇಶ ಪರಿಶೀಲಿಸಿ",
+      lookupTitle: "ಫೋನ್ ನಂಬರ್ ಪರಿಶೀಲಿಸಿ",
+      askBaitTitle: "BAIT ಅನ್ನು ಸುರಕ್ಷಿತವಾಗಿ ಕೇಳಿ",
+      settingsTitle: "ರಕ್ಷಣೆ ಮತ್ತು ಭಾಷೆ"
+    },
+    hi: {
+      tagline: "कार्रवाई करने से पहले जांचें और सोचें",
+      talkLabel: "BAIT से बात करें",
+      msgTitle: "संदेश सुरक्षा", msgDesc: "संदिग्ध SMS की जांच करें और आसान चेतावनी देखें।",
+      callTitle: "कॉलर सुरक्षा", callDesc: "स्पैम कॉल की पहचान करें और कॉलर की जानकारी देखें।",
+      voiceTitle: "BAIT से बात करें", voiceDesc: "हिंदी, अंग्रेजी या कन्नड़ में बोलकर सवाल पूछें।",
+      learnTitle: "सीखें और अभ्यास करें", learnDesc: "OTP, UPI और QR धोखाधड़ी से बचने के आसान पाठ।",
+      checkMsgTitle: "संदेश जांचें", checkMsgDesc: "जांच के लिए नीचे कोई भी SMS पेस्ट करें।",
+      analyzeBtn: "संदेश जांचें",
+      lookupTitle: "फ़ोन नंबर जांचें",
+      askBaitTitle: "BAIT से सुरक्षित रूप से पूछें",
+      settingsTitle: "सुरक्षा और भाषा"
+    }
+  };
+
+  function esc(s) {
+    return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  function updateClock() {
+    document.getElementById('clockLabel').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  }
+  updateClock();
+  setInterval(updateClock, 30000);
+
+  function navigate(viewId) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.getElementById('view-' + viewId).classList.add('active');
+    document.getElementById('backBtn').style.display = viewId === 'home' ? 'none' : 'flex';
+    if (viewId === 'learn' && !learnData) loadLearningContent();
+  }
+
+  function changeLanguage(lang) {
+    localStorage.setItem('bait_lang', lang);
+    const dict = translations[lang] || translations.en;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      el.textContent = dict[el.dataset.i18n] || translations.en[el.dataset.i18n] || el.textContent;
+    });
+  }
+
+  function scheduleAutoScan() {
+    if (!document.getElementById('smsProtectionToggle').checked) return;
+    clearTimeout(autoScanTimer);
+    const text = document.getElementById('smsInput').value.trim();
+    if (text.length < 12) return;
+    autoScanTimer = setTimeout(() => analyzeSmsUI(true), 500);
+  }
+
+  async function analyzeSmsUI(isAuto = false) {
+    const text = document.getElementById('smsInput').value.trim();
+    const out = document.getElementById('smsResult');
+    if (!text) {
+      if (!isAuto) out.innerHTML = `<div class="alert-box alert-warn">Please paste a message to check.</div>`;
+      return;
+    }
+    lastCheckedMessage = text;
+    const alertLevel = document.getElementById('alertLevelSelect').value;
+    const lang = document.getElementById('langSelect').value;
+    const btn = document.getElementById('analyzeBtn');
+    btn.disabled = true;
+
+    try {
+      const res = await fetch(`${API_BASE}/mobile/message/analyze`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text, alert_level: alertLevel, language: lang })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || 'Could not analyze message.');
+
+      const cls = data.risk_level === 'high' ? 'alert-danger' : data.risk_level === 'suspicious' ? 'alert-warn' : 'alert-safe';
+      const signals = (data.signals || []).slice(0, 3).map(s => `<div>• ${esc(s.title)}</div>`).join('');
+      out.innerHTML = `<div class="alert-box ${cls}"><strong>${esc(data.risk_category)} (${data.risk_score}/100)</strong><br/>${esc(data.simple_explanation || data.explanation)}${signals ? `<div style="margin-top:6px;">${signals}</div>` : ''}<div style="margin-top:6px;"><strong>Next step:</strong> ${esc(data.recommended_action)}</div></div>`;
+
+      document.getElementById('recentAlertSender').textContent = `${data.risk_category} (${data.risk_score}/100)`;
+      const bodyEl = document.getElementById('recentAlertBody');
+      bodyEl.className = `alert-box ${cls}`;
+      bodyEl.innerHTML = `<strong>BAIT Safety Alert</strong><br/>${esc(data.simple_explanation || data.explanation)}`;
+
+      if (data.risk_level === 'high' || data.risk_level === 'suspicious') {
+        speak(`BAIT Safety Alert. ${data.simple_explanation || ''} ${data.recommended_action || ''}`);
+      }
+    } catch (err) {
+      out.innerHTML = `<div class="alert-box alert-warn">${esc(err.message)}</div>`;
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  function traiSeriesHint(raw) {
+    const d = raw.replace(/\D/g, '');
+    const n = (d.length === 12 && d.startsWith('91')) ? d.slice(2) : (d.length === 11 && d.startsWith('0')) ? d.slice(1) : d;
+    if (n.length === 10 && n.startsWith('1600')) return { title: 'TRAI 1600 Service Series', desc: 'Regulated banking, financial, or government service call series. Still never share OTP or PIN.' };
+    if (n.length === 10 && n.startsWith('140')) return { title: 'TRAI 140 Telemarketer Series', desc: 'Promotional telemarketing call series.' };
+    return null;
+  }
+
+  async function checkCallerUI() {
+    const num = document.getElementById('phoneInput').value.trim();
+    const out = document.getElementById('callerResult');
+    if (!num) {
+      out.innerHTML = `<div class="alert-box alert-warn">Enter a phone number to check.</div>`;
+      return;
+    }
+    const btn = document.getElementById('callerBtn');
+    btn.disabled = true;
+    try {
+      const res = await fetch(`${API_BASE}/reputation/${encodeURIComponent(num)}`);
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || 'Invalid phone number.');
+
+      const trai = traiSeriesHint(num);
+      const titleEl = document.getElementById('screeningTitle');
+      const descEl = document.getElementById('screeningDesc');
+      const metaEl = document.getElementById('screeningMeta');
+
+      if (data.status === 'spam') {
+        out.innerHTML = `<div class="alert-box alert-danger"><strong>Possible Spam Caller</strong><br/>${esc(data.category || 'Reported unwanted calls')}<br/>Source: ${esc(data.source)}</div>`;
+        titleEl.textContent = 'Possible Spam Caller';
+        descEl.textContent = 'Reports from the configured source suggest unwanted calls.';
+        metaEl.innerHTML = `• <strong>Category:</strong> ${esc(data.category || 'Spam')}<br/>• <strong>Source:</strong> ${esc(data.source)}`;
+      } else if (data.status === 'verified_business') {
+        out.innerHTML = `<div class="alert-box alert-safe"><strong>Verified: ${esc(data.businessName || 'Business')}</strong><br/>Source: ${esc(data.source)}</div>`;
+        titleEl.textContent = data.businessName || 'Verified Business';
+        descEl.textContent = 'Verified by configured caller source. Even then, never share an OTP or PIN.';
+        metaEl.innerHTML = `• <strong>Source:</strong> ${esc(data.source)}`;
+      } else if (trai) {
+        out.innerHTML = `<div class="alert-box alert-warn"><strong>${esc(trai.title)}</strong><br/>${esc(trai.desc)}</div>`;
+        titleEl.textContent = trai.title;
+        descEl.textContent = trai.desc;
+        metaEl.innerHTML = `• <strong>Source:</strong> TRAI numbering series`;
+      } else {
+        out.innerHTML = `<div class="alert-box alert-warn"><strong>Unknown Status</strong><br/>Not enough verified reputation data (never fabricated). Never share OTP, PIN, or personal details.</div>`;
+        titleEl.textContent = 'Unknown Caller';
+        descEl.textContent = 'No verified caller identity or spam report source is available for this number.';
+        metaEl.innerHTML = `• <strong>Action:</strong> Unknown numbers are never auto-blocked`;
+      }
+    } catch (err) {
+      out.innerHTML = `<div class="alert-box alert-warn">${esc(err.message)}</div>`;
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  async function askBait(q) {
+    const log = document.getElementById('chatLog');
+    const lang = document.getElementById('langSelect').value;
+    log.innerHTML += `<div class="chat-bubble chat-user">${esc(q)}</div>`;
+    const thinkId = 'think-' + Date.now();
+    log.innerHTML += `<div id="${thinkId}" class="chat-bubble chat-ai">...</div>`;
+
+    try {
+      const res = await fetch(`${API_BASE}/assistant`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          question: q,
+          language: LANG_BCP47[lang] || 'en-IN',
+          context_message: lastCheckedMessage || null
+        })
+      });
+      const data = await res.json();
+      const reply = (res.ok && data.answer) ? data.answer : 'Never share your password, PIN, or OTP with anyone.';
+      document.getElementById(thinkId).textContent = reply;
+      speak(reply);
+    } catch (e) {
+      document.getElementById(thinkId).textContent = 'Never share your password, PIN, or OTP with anyone. Pause and check with your family or bank first.';
+    }
+  }
+
+  function sendTypedQuestion() {
+    const input = document.getElementById('chatInput');
+    const q = input.value.trim();
+    if (!q) return;
+    input.value = '';
+    askBait(q);
+  }
+
+  function startVoiceDemo() {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      speak('Listening. You can tap a quick question or type your question.');
+      return;
+    }
+    const lang = document.getElementById('langSelect').value;
+    const rec = new SR();
+    rec.lang = LANG_BCP47[lang] || 'en-IN';
+    rec.interimResults = false;
+    document.getElementById('fabLabel').textContent = 'Listening...';
+    rec.onresult = (ev) => {
+      document.getElementById('fabLabel').textContent = (translations[lang] || translations.en).talkLabel;
+      const spoken = ev.results?.[0]?.[0]?.transcript;
+      if (spoken) askBait(spoken);
+    };
+    rec.onerror = () => {
+      document.getElementById('fabLabel').textContent = (translations[lang] || translations.en).talkLabel;
+    };
+    rec.onend = () => {
+      document.getElementById('fabLabel').textContent = (translations[lang] || translations.en).talkLabel;
+    };
+    rec.start();
+  }
+
+  async function loadLearningContent() {
+    try {
+      const res = await fetch(`${API_BASE}/mobile/learn`);
+      learnData = await res.json();
+      renderScenario();
+      document.getElementById('learnGuides').innerHTML = (learnData.lessons || []).map(l => `
+        <div class="card">
+          <div class="pill">Quick Guide</div>
+          <div class="card-title" style="font-size:16px;">${esc(l.title)}</div>
+          <div class="card-desc">${esc(l.description)}</div>
+        </div>`).join('');
+    } catch (e) {
+      document.getElementById('simTitle').textContent = 'Unable to load scenarios';
+    }
+  }
+
+  function renderScenario() {
+    const sims = learnData?.scenarios || [];
+    if (!sims.length) return;
+    const s = sims[currentSimIdx % sims.length];
+    document.getElementById('simTitle').textContent = s.title;
+    document.getElementById('simBody').textContent = s.body;
+    document.getElementById('simQuestion').textContent = s.question;
+    document.getElementById('lessonFeedbackBox').innerHTML = '';
+    document.getElementById('simOptions').innerHTML = (s.options || []).map(opt =>
+      `<button class="btn btn-outline" onclick="lessonFeedback(${s.id}, '${esc(opt.id)}')">${esc(opt.id)}. ${esc(opt.text)}</button>`
+    ).join('');
+  }
+
+  async function lessonFeedback(simId, optionId) {
+    const box = document.getElementById('lessonFeedbackBox');
+    try {
+      const res = await fetch(`${API_BASE}/mobile/learn/check`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ simulation_id: simId, option_id: optionId })
+      });
+      const data = await res.json();
+      box.innerHTML = data.correct
+        ? `<div class="alert-box alert-safe"><strong>Correct!</strong> ${esc(data.explanation)}</div><button class="btn" onclick="currentSimIdx++; renderScenario();">Next Scenario</button>`
+        : `<div class="alert-box alert-danger"><strong>Careful!</strong> ${esc(data.explanation)}</div><button class="btn" onclick="currentSimIdx++; renderScenario();">Next Scenario</button>`;
+    } catch (e) {
+      box.innerHTML = `<div class="alert-box alert-warn">Could not verify answer.</div>`;
+    }
+  }
+
+  function speak(msg) {
+    if (!document.getElementById('ttsToggle').checked || !('speechSynthesis' in window) || !msg) return;
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(msg);
+    const lang = document.getElementById('langSelect').value;
+    utter.lang = LANG_BCP47[lang] || 'en-IN';
+    utter.rate = 0.92;
+    window.speechSynthesis.speak(utter);
+  }
+
+  function installMobileApp() {
+    const box = document.getElementById('installHintBox');
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      deferredInstallPrompt.userChoice.then((c) => {
+        if (c.outcome === 'accepted') box.innerHTML = `<div class="alert-box alert-safe">BAIT installed on your phone.</div>`;
+        deferredInstallPrompt = null;
+      });
+    } else {
+      box.innerHTML = `<div class="alert-box alert-warn"><strong>To install on Android Chrome:</strong> tap menu (⋮) → <strong>Install app</strong>.<br/><strong>On iPhone Safari:</strong> tap Share → <strong>Add to Home Screen</strong>.</div>`;
+    }
+  }
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+  });
+
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    navigator.serviceWorker.register('service-worker.js').catch(() => {});
+  }
+
+  (function initApp() {
+    const savedLang = localStorage.getItem('bait_lang') || 'en';
+    const sel = document.getElementById('langSelect');
+    if (sel.querySelector(`option[value="${savedLang}"]`)) {
+      sel.value = savedLang;
+      changeLanguage(savedLang);
+    }
+    const params = new URLSearchParams(location.search);
+    const shared = [params.get('shared_title'), params.get('shared_text'), params.get('shared_url')].filter(Boolean).join(' ').trim();
+    if (shared) {
+      navigate('messages');
+      document.getElementById('smsInput').value = shared;
+      analyzeSmsUI();
+    }
+  })();
+</script>
+
+</body>
+</html>

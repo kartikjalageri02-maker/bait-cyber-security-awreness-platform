@@ -1,0 +1,2695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>BAIT — Virtual Smartphone OS &amp; Cyber Safety Platform</title>
+  <meta name="theme-color" content="#1E3A8A" />
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --navy: #1E3A8A;
+      --navy-soft: #EFF6FF;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #E2E8F0;
+      --danger-bg: #FEF2F2;
+      --danger-text: #991B1B;
+      --danger-border: #FECACA;
+      --warn-bg: #FFFBEB;
+      --warn-text: #92400E;
+      --safe-bg: #F0FDF4;
+      --safe-text: #166534;
+      --shadow-3d: 0 12px 28px -8px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+      --shadow-float: 0 18px 36px -10px rgba(30, 58, 138, 0.28);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, sans-serif; }
+
+    body {
+      background: #E2E8F0;
+      min-height: 100vh;
+      padding: 20px;
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .workspace {
+      width: 100%;
+      max-width: 1140px;
+      display: grid;
+      grid-template-columns: 1fr 414px;
+      gap: 26px;
+      align-items: start;
+    }
+
+    @media (max-width: 940px) {
+      body { padding: 10px; }
+      .workspace { grid-template-columns: 1fr; }
+      .phone-column { display: flex; justify-content: center; order: -1; }
+    }
+
+    /* Strict BAIT Palette Cards & Controls */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-3d);
+    }
+    .card-clickable { cursor: pointer; transition: transform 0.16s ease; }
+    .card-clickable:hover { transform: translateY(-2px); }
+    .card-clickable:active { transform: scale(0.98); }
+
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+      color: var(--navy);
+    }
+    .card-title { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .card-desc { font-size: 13px; color: var(--muted); line-height: 1.45; }
+
+    .brand-title { font-size: 22px; font-weight: 800; color: var(--navy); letter-spacing: -0.4px; }
+    .brand-sub { font-size: 13px; color: var(--muted); font-weight: 500; line-height: 1.4; }
+
+    .pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: var(--navy-soft);
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .pill-danger { background: var(--danger-bg); color: var(--danger-text); }
+    .pill-warn { background: var(--warn-bg); color: var(--warn-text); }
+    .pill-safe { background: var(--safe-bg); color: var(--safe-text); }
+
+    textarea, input[type="text"], input[type="search"], select {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 13.5px;
+      color: var(--text);
+      outline: none;
+      margin-top: 8px;
+    }
+    textarea:focus, input:focus, select:focus { border-color: var(--navy); background: #fff; }
+
+    .btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: none;
+      background: var(--navy);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+      box-shadow: 0 6px 16px rgba(30, 58, 138, 0.18);
+      transition: transform 0.14s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-outline {
+      background: var(--card);
+      color: var(--navy);
+      border: 1px solid var(--border);
+      box-shadow: none;
+    }
+    .btn-danger {
+      background: var(--danger-text);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(153, 27, 27, 0.22);
+    }
+    .btn-sm { padding: 8px 11px; font-size: 12.5px; margin-top: 0; width: auto; }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .preset-btn {
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .preset-btn:hover { border-color: var(--navy); background: var(--card); }
+    .preset-name { font-size: 12.5px; font-weight: 700; color: var(--navy); }
+    .preset-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+    .toggle-row:last-child { border-bottom: none; }
+    .switch { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; margin: 0; }
+    .slider {
+      position: absolute; cursor: pointer; inset: 0;
+      background: #CBD5E1; border-radius: 24px; transition: 0.25s;
+    }
+    .slider:before {
+      content: ""; position: absolute; height: 18px; width: 18px;
+      left: 3px; bottom: 3px; background: white; border-radius: 50%; transition: 0.25s;
+    }
+    input:checked + .slider { background: var(--navy); }
+    input:checked + .slider:before { transform: translateX(20px); }
+
+    .alert-box {
+      border-radius: 15px;
+      padding: 11px 13px;
+      margin-top: 10px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      border: 1px solid transparent;
+    }
+    .alert-danger { background: var(--danger-bg); color: var(--danger-text); border-color: var(--danger-border); }
+    .alert-warn { background: var(--warn-bg); color: var(--warn-text); border-color: #FDE68A; }
+    .alert-safe { background: var(--safe-bg); color: var(--safe-text); border-color: #BBF7D0; }
+
+    /* VIRTUAL SMARTPHONE CHASSIS */
+    .phone-frame {
+      width: 100%;
+      max-width: 406px;
+      height: 842px;
+      background: var(--bg);
+      border-radius: 44px;
+      border: 11px solid #0F172A;
+      box-shadow: 0 32px 64px -15px rgba(15, 23, 42, 0.38);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      background: var(--bg);
+      z-index: 20;
+    }
+    .camera-pill {
+      width: 78px;
+      height: 18px;
+      background: #0F172A;
+      border-radius: 99px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 0 6px;
+    }
+    .cam-privacy-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: transparent;
+      transition: background 0.2s ease;
+    }
+    .cam-privacy-dot.active { background: #EF4444; box-shadow: 0 0 6px #EF4444; }
+    .status-side { display: flex; align-items: center; gap: 5px; min-width: 78px; }
+    .status-side.right { justify-content: flex-end; }
+
+    /* Slide-down OS Push Notification */
+    .push-banner {
+      position: absolute;
+      top: 40px;
+      left: 12px;
+      right: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 11px 14px;
+      box-shadow: var(--shadow-float);
+      z-index: 45;
+      transform: translateY(-180%);
+      opacity: 0;
+      transition: transform 0.26s ease, opacity 0.26s ease;
+      cursor: pointer;
+    }
+    .push-banner.visible { transform: translateY(0); opacity: 1; }
+    .push-banner.danger { border-color: var(--danger-border); background: var(--danger-bg); color: var(--danger-text); }
+    .push-banner.warn { border-color: #FDE68A; background: var(--warn-bg); color: var(--warn-text); }
+    .push-banner.safe { border-color: #BBF7D0; background: var(--safe-bg); color: var(--safe-text); }
+
+    /* OS App Viewport */
+    .os-viewport {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+    }
+    .os-app {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      overflow: hidden;
+      animation: appOpen 0.2s ease;
+    }
+    .os-app.active { display: flex; }
+    @keyframes appOpen {
+      from { opacity: 0; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Home Screen Launcher */
+    .launcher-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 18px 98px;
+    }
+    .launcher-scroll::-webkit-scrollbar { display: none; }
+
+    .clock-widget { padding: 10px 4px 14px; display: flex; justify-content: space-between; align-items: flex-end; }
+    .clock-big { font-size: 44px; font-weight: 800; letter-spacing: -1.5px; color: var(--text); line-height: 1; }
+    .date-sub { font-size: 13px; font-weight: 600; color: var(--muted); margin-top: 5px; }
+
+    .shield-widget {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 13px 15px;
+      box-shadow: var(--shadow-3d);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    /* Home Screen Accessible SOS Shortcut */
+    .sos-shortcut-bar {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-text);
+      border-radius: 16px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .sos-shortcut-bar:active { transform: scale(0.98); }
+
+    .search-bar-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 10px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 18px;
+      cursor: pointer;
+    }
+
+    .launcher-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px 8px;
+    }
+    .app-launcher-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      position: relative;
+      background: transparent;
+      border: none;
+      color: var(--text);
+    }
+    .app-launcher-item:active .app-squircle { transform: scale(0.9); }
+
+    .app-squircle {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-3d);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--navy);
+      transition: transform 0.14s ease;
+    }
+    .app-squircle.primary-bait { background: var(--navy); color: #FFFFFF; border-color: var(--navy); box-shadow: var(--shadow-float); }
+    .app-squircle.soft-navy { background: var(--navy-soft); color: var(--navy); }
+    .app-squircle.sos-tile { background: var(--danger-bg); color: var(--danger-text); border-color: var(--danger-border); }
+    .app-squircle.safe-tile { background: var(--safe-bg); color: var(--safe-text); border-color: #BBF7D0; }
+
+    .app-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text);
+      text-align: center;
+      line-height: 1.2;
+      max-width: 78px;
+    }
+    .icon-badge {
+      position: absolute;
+      top: -4px;
+      right: 9px;
+      background: var(--danger-text);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 800;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 99px;
+      border: 2px solid var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Phone Dock & System Bar */
+    .phone-dock {
+      position: absolute;
+      bottom: 24px;
+      left: 14px;
+      right: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 9px 12px;
+      box-shadow: var(--shadow-3d);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .gesture-bar-wrap {
+      height: 24px;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-shrink: 0;
+      z-index: 25;
+    }
+    .gesture-pill {
+      width: 112px;
+      height: 5px;
+      border-radius: 99px;
+      background: #0F172A;
+      opacity: 0.25;
+      cursor: pointer;
+      border: none;
+    }
+    .os-home-btn {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 2px 8px;
+    }
+    .os-home-btn:hover { color: var(--navy); }
+
+    /* App Headers & Scroll */
+    .app-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 16px 10px;
+      background: var(--bg);
+      gap: 8px;
+    }
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .app-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 4px 16px 96px;
+    }
+    .app-scroll::-webkit-scrollbar { display: none; }
+
+    /* Messaging Lists & Bubbles */
+    .msg-row {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      margin-bottom: 9px;
+      cursor: pointer;
+    }
+    .msg-row:hover { border-color: var(--navy); }
+    .msg-row-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; }
+    .msg-sender { font-size: 13.5px; font-weight: 700; color: var(--text); }
+    .msg-preview { font-size: 12.5px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .msg-bubble {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      border-bottom-left-radius: 4px;
+      padding: 12px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      margin-top: 8px;
+      word-break: break-word;
+    }
+
+    /* Segmented Tabs inside Apps */
+    .seg-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 4px;
+      margin-bottom: 12px;
+    }
+    .seg-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 7px 4px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .seg-tab.active { background: var(--navy); color: #FFFFFF; }
+
+    /* Keypad */
+    .keypad-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+    .key-btn {
+      padding: 11px 0;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    /* BAIT Views inside Phone */
+    .bait-view { display: none; }
+    .bait-view.active { display: block; }
+    .fab-container {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      z-index: 18;
+    }
+    .fab-mic {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #FFFFFF;
+      border: 4px solid #FFFFFF;
+      box-shadow: var(--shadow-float);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .fab-label { font-size: 10.5px; font-weight: 600; color: var(--muted); background: rgba(248, 250, 252, 0.94); padding: 2px 8px; border-radius: 10px; }
+
+    .chat-bubble { padding: 10px 13px; border-radius: 15px; font-size: 13px; line-height: 1.45; margin-bottom: 8px; max-width: 90%; white-space: pre-line; }
+    .chat-ai { background: var(--card); border: 1px solid var(--border); color: var(--text); border-bottom-left-radius: 4px; }
+    .chat-user { background: var(--navy); color: #fff; margin-left: auto; border-bottom-right-radius: 4px; }
+
+    /* Virtual Gallery Cards */
+    .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 8px; }
+    .gallery-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px;
+      cursor: pointer;
+    }
+    .gallery-card:hover { border-color: var(--navy); }
+    .gallery-thumb {
+      width: 100%;
+      height: 76px;
+      border-radius: 11px;
+      background: var(--navy-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+
+    /* Confirm Modal Overlay inside Phone */
+    .phone-modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 60;
+    }
+    .phone-modal-backdrop.open { display: flex; }
+    .phone-modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      width: 100%;
+      box-shadow: var(--shadow-float);
+    }
+
+    .event-log {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px;
+      max-height: 150px;
+      overflow-y: auto;
+      color: var(--muted);
+      margin-top: 10px;
+      line-height: 1.45;
+    }
+
+    .clue-chip {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      margin: 4px 4px 0 0;
+      cursor: pointer;
+    }
+    .clue-chip.selected { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
+  </style>
+</head>
+<body>
+
+<div class="workspace">
+
+  <!-- LEFT: VIRTUAL ENVIRONMENT SCENARIO TRIGGERS (FEEDING THE PHONE OS) -->
+  <div>
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap;">
+        <div>
+          <div class="pill">Virtual Smartphone Simulator</div>
+          <div class="brand-title">BAIT Phone OS + Cyber Safety</div>
+          <div class="brand-sub">Use every app directly inside the smartphone on the right: <strong>BAIT</strong>, <strong>WhatsApp</strong>, <strong>Messages</strong>, <strong>Phone</strong>, <strong>Learn</strong>, <strong>Image Metadata</strong>, <strong>Settings / Camera Privacy</strong>, and <strong>SOS 1930</strong>.</div>
+        </div>
+        <a href="index.html" class="btn btn-outline btn-sm">Standalone App</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">1. Simulate Incoming SMS or WhatsApp Message</div>
+      <div class="card-desc">Deliver realistic attacks into the phone's <strong>Messages</strong> or <strong>WhatsApp</strong> app to see live detection and alerts inside the phone.</div>
+      <div class="preset-grid">
+        <button class="preset-btn" onclick="receiveVirtualMessage('sms', 'AX-SBIKYC', 'URGENT: Your SBI KYC is expired today. Update immediately at http://sbi-kyc-update.xyz')">
+          <div class="preset-name">SMS: Fake SBI KYC</div>
+          <div class="preset-meta">Phishing link + urgency</div>
+        </button>
+        <button class="preset-btn" onclick="receiveVirtualMessage('whatsapp', 'HR Task Desk (+91 90128 33110)', 'Congratulations! Part-time job paying Rs 6000/day liking videos. Pay Rs 500 refundable deposit via UPI at http://task-pay-fast.top')">
+          <div class="preset-name">WhatsApp: Task Scam</div>
+          <div class="preset-meta">Fake job + deposit trap</div>
+        </button>
+        <button class="preset-btn" onclick="receiveVirtualMessage('whatsapp', 'Customs Parcel Desk', 'Your courier is seized. Pay Rs 99 clearance or face legal notice at http://bit.ly/india-customs-fee')">
+          <div class="preset-name">WhatsApp: Customs Fraud</div>
+          <div class="preset-meta">Threat + short URL</div>
+        </button>
+        <button class="preset-btn" onclick="receiveVirtualMessage('sms', '+91 98201 44120', 'Your refund Rs 14,500 is ready. Share 6-digit OTP 482910 to receive credit.')">
+          <div class="preset-name">SMS: OTP Theft</div>
+          <div class="preset-meta">Impersonation + OTP ask</div>
+        </button>
+      </div>
+      <div style="display:grid; grid-template-columns:110px 1fr 1fr; gap:8px; margin-top:10px;">
+        <select id="simChannelSelect" style="margin-top:0;">
+          <option value="whatsapp">WhatsApp</option>
+          <option value="sms">SMS</option>
+        </select>
+        <input type="text" id="simSenderInput" value="Unknown Sender" style="margin-top:0;" />
+        <input type="text" id="simMsgInput" placeholder="Custom message or link..." style="margin-top:0;" />
+      </div>
+      <button class="btn" onclick="sendCustomToPhone()">Deliver to Virtual Phone</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">2. Simulate Calls, Camera &amp; Voice Control (EN / ಕ / हि)</div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
+        <button class="btn btn-outline btn-sm" onclick="triggerIncomingCall('1600123456')">Call: 1600123456 (TRAI Bank)</button>
+        <button class="btn btn-outline btn-sm" onclick="triggerIncomingCall('+91 9876543210')">Call: Unknown Number</button>
+        <button class="btn btn-outline btn-sm" onclick="simulateBgCameraEvent('LoanQuick APK')">Trigger Rogue Background Camera</button>
+      </div>
+      <div style="margin-top:10px; font-size:12px; font-weight:600; color:var(--muted);">Test hands-free voice commands (for non-literate accessibility):</div>
+      <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;">
+        <button class="btn btn-outline btn-sm" onclick="executeVoiceCommand('Open WhatsApp')">"Open WhatsApp"</button>
+        <button class="btn btn-outline btn-sm" onclick="executeVoiceCommand('ಸಂದೇಶ ಓದು')">"ಸಂದೇಶ ಓದು" (KN)</button>
+        <button class="btn btn-outline btn-sm" onclick="executeVoiceCommand('मदद 1930')">"मदद 1930" (HI)</button>
+        <button class="btn btn-outline btn-sm" onclick="executeVoiceCommand('Learn video')">"Learn video"</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">3. Live Phone OS &amp; Backend Log</div>
+      <div class="event-log" id="apiEventLog">Virtual smartphone OS ready. Tap any app inside the phone.</div>
+    </div>
+  </div>
+
+  <!-- RIGHT: INTERACTIVE VIRTUAL SMARTPHONE -->
+  <div class="phone-column">
+    <div class="phone-frame">
+
+      <!-- Top Status Bar + Hardware Pill + Live Camera Privacy Dot -->
+      <div class="status-bar">
+        <div class="status-side"><span id="clockSmall">12:39</span></div>
+        <div class="camera-pill" title="Camera Privacy Indicator">
+          <span id="camPrivacyDot" class="cam-privacy-dot"></span>
+        </div>
+        <div class="status-side right">
+          <span id="statusCamBadge" style="display:none; color:var(--danger-text); font-size:10px;">CAM</span>
+          <span>5G • 94%</span>
+        </div>
+      </div>
+
+      <!-- Slide-Down OS Push Notification -->
+      <div id="pushBanner" class="push-banner" onclick="openPushTarget()">
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:11px; font-weight:700; margin-bottom:2px;">
+          <span id="pushAppTitle">Messages</span>
+          <span id="pushRiskTag">Now</span>
+        </div>
+        <div id="pushHeadline" style="font-size:13.5px; font-weight:700;"></div>
+        <div id="pushSub" style="font-size:12px; margin-top:2px; opacity:0.92;"></div>
+      </div>
+
+      <!-- Call 1930 Confirmation Modal (Mandatory before dialing) -->
+      <div id="sosConfirmModal" class="phone-modal-backdrop">
+        <div class="phone-modal">
+          <div class="pill pill-danger" data-i18n="sosConfirmBadge">Confirm Emergency Call</div>
+          <div class="card-title" data-i18n="sosConfirmTitle">Dial 1930 Cyber Fraud Helpline?</div>
+          <div class="card-desc" data-i18n="sosConfirmBody">You are about to dial India's official Cyber Crime Helpline (1930). Only proceed if you want to place the call or simulate calling 1930.</div>
+          <div style="display:flex; gap:8px; margin-top:14px;">
+            <button class="btn btn-outline" style="margin-top:0;" onclick="closeSosConfirm()" data-i18n="cancelBtn">Cancel</button>
+            <button class="btn btn-danger" style="margin-top:0;" onclick="confirmDial1930()" data-i18n="confirmCallBtn">Call 1930 Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="os-viewport">
+
+        <!-- APP 0: PHONE HOME SCREEN -->
+        <div id="os-home" class="os-app active">
+          <div class="launcher-scroll">
+            <div class="clock-widget">
+              <div>
+                <div class="clock-big" id="clockLarge">12:39</div>
+                <div class="date-sub" id="dateSub">Sunday, 27 December</div>
+              </div>
+            </div>
+
+            <!-- Compact BAIT Shield + Quick SOS Card -->
+            <div class="shield-widget" style="cursor:default;">
+              <div onclick="openApp('bait', 'home')" style="cursor:pointer; flex:1;">
+                <div class="pill" id="homeShieldPill" style="margin-bottom:4px;" data-i18n="shieldActive">BAIT Shield Active</div>
+                <div style="font-size:13.5px; font-weight:700;" id="homeWidgetTitle">0 Scanned • 0 Flagged</div>
+                <div style="font-size:11.5px; color:var(--muted);" data-i18n="tapOpenBait">Tap to open BAIT</div>
+              </div>
+              <button class="btn btn-danger btn-sm" onclick="openApp('sos')" style="padding:9px 13px; border-radius:14px;" data-i18n="sosShort">SOS 1930</button>
+            </div>
+
+            <!-- Voice-Activated Control Pill for Non-Literate & Hands-Free Users -->
+            <div class="search-bar-pill" onclick="startPhoneVoiceControl()" style="border-color:var(--navy); background:var(--navy-soft); color:var(--navy); font-weight:700;">
+              <span id="voiceCtrlLabel" data-i18n="homeSearchHint">Tap &amp; Speak Command (Voice Control)</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="2.3" stroke-linecap="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+            </div>
+
+            <!-- Real Phone App Icons Grid -->
+            <div class="launcher-grid">
+              <button class="app-launcher-item" onclick="openApp('bait', 'home')">
+                <div class="app-squircle primary-bait">
+                  <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <span class="app-label" data-i18n="appBait">BAIT</span>
+              </button>
+
+              <button class="app-launcher-item" onclick="openApp('whatsapp')">
+                <span class="icon-badge" id="waBadgeCount">3</span>
+                <div class="app-squircle safe-tile">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                </div>
+                <span class="app-label" data-i18n="appWhatsapp">WhatsApp</span>
+              </button>
+
+              <button class="app-launcher-item" onclick="openApp('messages')">
+                <span class="icon-badge" id="smsBadgeCount">2</span>
+                <div class="app-squircle soft-navy">
+                  <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </div>
+                <span class="app-label" data-i18n="appMessages">Messages</span>
+              </button>
+
+              <button class="app-launcher-item" onclick="openApp('phone')">
+                <div class="app-squircle">
+                  <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </div>
+                <span class="app-label" data-i18n="appPhone">Phone</span>
+              </button>
+
+              <button class="app-launcher-item" onclick="openApp('bait', 'learn')">
+                <div class="app-squircle">
+                  <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                </div>
+                <span class="app-label" data-i18n="appLearn">Learn</span>
+              </button>
+
+              <button class="app-launcher-item" onclick="openApp('exif')">
+                <div class="app-squircle">
+                  <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                </div>
+                <span class="app-label" data-i18n="appExif">Metadata</span>
+              </button>
+
+              <button class="app-launcher-item" onclick="openApp('settings')">
+                <span class="icon-badge" id="camAlertBadge" style="display:none;">!</span>
+                <div class="app-squircle">
+                  <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="12" r="3"/></svg>
+                </div>
+                <span class="app-label" data-i18n="appPrivacySettings">Settings</span>
+              </button>
+
+              <button class="app-launcher-item" onclick="openApp('sos')">
+                <div class="app-squircle sos-tile">
+                  <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                </div>
+                <span class="app-label" data-i18n="appSos">SOS 1930</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Phone Dock -->
+          <div class="phone-dock">
+            <button class="app-launcher-item" onclick="openApp('phone')">
+              <div class="app-squircle" style="width:46px; height:46px; border-radius:14px;">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+            </button>
+            <button class="app-launcher-item" onclick="openApp('whatsapp')">
+              <div class="app-squircle safe-tile" style="width:46px; height:46px; border-radius:14px;">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              </div>
+            </button>
+            <button class="app-launcher-item" onclick="openApp('bait', 'home')">
+              <div class="app-squircle primary-bait" style="width:46px; height:46px; border-radius:14px;">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+            </button>
+            <button class="app-launcher-item" onclick="openApp('sos')">
+              <div class="app-squircle sos-tile" style="width:46px; height:46px; border-radius:14px;">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- APP 1: WHATSAPP SCAM DETECTION -->
+        <div id="os-whatsapp" class="os-app">
+          <div class="app-topbar">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <button id="waBackBtn" class="icon-btn" style="display:none;" onclick="closeWaThread()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <div>
+                <div style="font-size:18px; font-weight:800; color:var(--safe-text);" data-i18n="waTitle">WhatsApp Shield</div>
+                <div style="font-size:11px; color:var(--muted);" data-i18n="waSub">AI Scam, Link &amp; Screenshot Guard</div>
+              </div>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="toggleWaScanner()" data-i18n="waCheckBtn">Check for Scam</button>
+          </div>
+
+          <div class="app-scroll">
+            <!-- Quick AI Scam Checker inside WhatsApp (toggles open cleanly) -->
+            <div class="card" id="waCheckerCard" style="display:none; padding:13px;">
+              <div class="pill pill-safe" data-i18n="waAiBadge">AI Check for Scam</div>
+              <div class="card-desc" data-i18n="waPasteHint">Paste any suspicious WhatsApp forward, link, fake offer, or upload a chat screenshot.</div>
+              <textarea id="waQuickInput" rows="2" placeholder="Paste WhatsApp message or scam link..."></textarea>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;">
+                <button class="btn btn-sm" style="width:100%;" onclick="analyzeWaPasted()" data-i18n="checkScamAction">Check for Scam</button>
+                <label class="btn btn-outline btn-sm" style="width:100%; cursor:pointer;">
+                  <span data-i18n="shareScreenshotBtn">Share Screenshot</span>
+                  <input type="file" id="waShotInput" accept="image/png,image/jpeg,image/webp" style="display:none;" onchange="analyzeWaScreenshot(this)" />
+                </label>
+              </div>
+              <div id="waQuickResult"></div>
+            </div>
+
+            <div id="waListContainer"></div>
+            <div id="waThreadContainer" style="display:none;"></div>
+          </div>
+        </div>
+
+        <!-- APP 2: PHONE MESSAGES (SMS) APP -->
+        <div id="os-messages" class="os-app">
+          <div class="app-topbar">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <button id="threadBackBtn" class="icon-btn" style="display:none;" onclick="closeSmsThread()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <div>
+                <div style="font-size:18px; font-weight:800; color:var(--text);" data-i18n="appMessages">Messages</div>
+                <div style="font-size:11px; color:var(--muted);" data-i18n="smsSub">Protected by BAIT Auto-Scan</div>
+              </div>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="openApp('bait', 'home')" data-i18n="openBaitBtn">Open BAIT</button>
+          </div>
+          <div class="app-scroll">
+            <div id="smsListContainer"></div>
+            <div id="smsThreadContainer" style="display:none;"></div>
+          </div>
+        </div>
+
+        <!-- APP 3: PHONE DIALER & CALL SCREENING -->
+        <div id="os-phone" class="os-app">
+          <div class="app-topbar">
+            <div>
+              <div style="font-size:18px; font-weight:800; color:var(--text);" data-i18n="appPhone">Phone</div>
+              <div style="font-size:11px; color:var(--muted);" data-i18n="phoneSub">Caller Safety Screening</div>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="openApp('sos')" data-i18n="sosShort">SOS 1930</button>
+          </div>
+          <div class="app-scroll">
+            <div class="card" style="padding:14px;">
+              <div class="pill" id="callStatusPill" data-i18n="dialerReady">Dialer Ready</div>
+              <div class="card-title" id="callNumberTitle" data-i18n="enterCallTitle">Enter or Simulate Call</div>
+              <div class="card-desc" id="callStatusDesc" data-i18n="callScreenHint">BAIT screens numbers lawfully before you answer or call back.</div>
+              <div id="callResultBox"></div>
+              <div id="callActionsRow" style="display:none; gap:8px; margin-top:10px;">
+                <button class="btn btn-outline" style="margin-top:0;" onclick="dismissCall()" data-i18n="declineBtn">Decline</button>
+                <button class="btn" style="margin-top:0;" onclick="askBaitAboutCall()" data-i18n="askBaitBtn">Ask BAIT AI</button>
+              </div>
+            </div>
+            <div class="card" style="padding:13px;">
+              <input type="text" id="dialpadInput" placeholder="+91 9876543210" style="margin-top:0; font-weight:700; text-align:center;" />
+              <div class="keypad-grid">
+                <button class="key-btn" onclick="tapKey('1')">1</button>
+                <button class="key-btn" onclick="tapKey('2')">2</button>
+                <button class="key-btn" onclick="tapKey('3')">3</button>
+                <button class="key-btn" onclick="tapKey('4')">4</button>
+                <button class="key-btn" onclick="tapKey('5')">5</button>
+                <button class="key-btn" onclick="tapKey('6')">6</button>
+                <button class="key-btn" onclick="tapKey('7')">7</button>
+                <button class="key-btn" onclick="tapKey('8')">8</button>
+                <button class="key-btn" onclick="tapKey('9')">9</button>
+                <button class="key-btn" onclick="tapKey('+')">+</button>
+                <button class="key-btn" onclick="tapKey('0')">0</button>
+                <button class="key-btn" onclick="backspaceKey()">⌫</button>
+              </div>
+              <button class="btn" onclick="triggerIncomingCall(document.getElementById('dialpadInput').value)" data-i18n="checkRingBtn">Check &amp; Screen Number</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- APP 4: IMAGE METADATA ANALYZER + VIRTUAL GALLERY -->
+        <div id="os-exif" class="os-app">
+          <div class="app-topbar">
+            <div>
+              <div style="font-size:18px; font-weight:800; color:var(--navy);" data-i18n="exifTitle">Image Metadata</div>
+              <div style="font-size:11px; color:var(--muted);" data-i18n="exifSub">GPS, Camera &amp; EXIF Privacy Analyzer</div>
+            </div>
+            <label class="btn btn-sm" style="cursor:pointer;">
+              <span data-i18n="uploadPhotoBtn">Upload Photo</span>
+              <input type="file" id="realPhotoInput" accept="image/jpeg,image/png,image/webp" style="display:none;" onchange="inspectRealPhoto(this)" />
+            </label>
+          </div>
+          <div class="app-scroll">
+            <div class="card" style="padding:14px;">
+              <div class="pill" data-i18n="virtualGalleryTitle">Virtual Phone Gallery</div>
+              <div class="card-desc" data-i18n="galleryHint">Tap any photo below (or upload your own JPG/PNG) to inspect GPS, device, and timestamp metadata before sharing.</div>
+              <div class="gallery-grid" id="virtualGalleryGrid"></div>
+            </div>
+            <div id="exifReportCard"></div>
+          </div>
+        </div>
+
+        <!-- APP 5: PHONE SETTINGS & PRIVACY (CAMERA ACCESS + MULTILINGUAL OS) -->
+        <div id="os-settings" class="os-app">
+          <div class="app-topbar">
+            <div>
+              <div style="font-size:18px; font-weight:800; color:var(--text);" data-i18n="settingsAppTitle">Phone Settings &amp; Privacy</div>
+              <div style="font-size:11px; color:var(--muted);" data-i18n="settingsAppSub">Language, Camera Access &amp; Protection</div>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="simulateBgCameraEvent('LoanQuick APK')" data-i18n="testCamBtn">Test Cam Alert</button>
+          </div>
+          <div class="app-scroll">
+            <!-- Multilingual Phone System -->
+            <div class="card" style="padding:14px;">
+              <div class="pill" data-i18n="phoneLangPill">Phone System Language</div>
+              <div class="card-title" style="font-size:15px;" data-i18n="chooseLangTitle">Choose Virtual Phone Language</div>
+              <div class="card-desc" data-i18n="chooseLangDesc">Updates the entire phone OS, apps, alerts, and AI assistant.</div>
+              <select id="langSelect" onchange="changeLanguage(this.value)">
+                <option value="en">English</option>
+                <option value="kn">ಕನ್ನಡ (Kannada)</option>
+                <option value="hi">हिन्दी (Hindi)</option>
+              </select>
+              <div class="toggle-row" style="margin-top:8px;">
+                <div>
+                  <div style="font-weight:600; font-size:13.5px;" data-i18n="autoScanSetting">Auto-Scan SMS &amp; WhatsApp</div>
+                  <div style="font-size:11.5px; color:var(--muted);" data-i18n="autoScanSettingDesc">Detect phishing links &amp; scams automatically</div>
+                </div>
+                <label class="switch"><input type="checkbox" id="autoScanToggle" checked onchange="syncSettingsUI()" /><span class="slider"></span></label>
+              </div>
+              <div class="toggle-row">
+                <div>
+                  <div style="font-weight:600; font-size:13.5px;" data-i18n="ttsSetting">Read Alerts Aloud</div>
+                  <div style="font-size:11.5px; color:var(--muted);" data-i18n="ttsSettingDesc">Voice warnings &amp; SOS audio guidance</div>
+                </div>
+                <label class="switch"><input type="checkbox" id="ttsToggle" checked onchange="syncSettingsUI()" /><span class="slider"></span></label>
+              </div>
+            </div>
+
+            <!-- Background Camera Access Detection -->
+            <div class="card" style="padding:14px;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <div class="pill pill-danger" style="margin-bottom:0;" data-i18n="camMonitorPill">Background Camera Monitor</div>
+                <button class="btn btn-outline btn-sm" onclick="probeBrowserCamera()" data-i18n="checkNowBtn">Check Browser</button>
+              </div>
+              <div id="browserCamStatusBox" class="alert-box alert-safe" style="margin-top:10px;">Checking camera permission state...</div>
+              <div id="camPrivacyAlertBox"></div>
+              <div id="camAppList" style="margin-top:10px;"></div>
+              <button class="btn btn-danger" onclick="revokeAllBackgroundCamera()" data-i18n="revokeBgCamBtn">Revoke All Background Camera Access</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- APP 6: EMERGENCY SOS CYBER SAFETY -->
+        <div id="os-sos" class="os-app">
+          <div class="app-topbar">
+            <div>
+              <div style="font-size:18px; font-weight:800; color:var(--danger-text);" data-i18n="sosTitle">SOS Cyber Safety</div>
+              <div style="font-size:11px; color:var(--muted);" data-i18n="sosSub">Immediate Fraud Help • India 1930</div>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="speakSosGuidance()" data-i18n="voiceGuideBtn">Voice Guide</button>
+          </div>
+          <div class="app-scroll">
+            <div class="card" style="border-color:var(--danger-border);">
+              <div class="pill pill-danger" data-i18n="sosGoldenHour">Golden Hour Fraud Response</div>
+              <div class="card-title" data-i18n="sosCardTitle">Lost money or shared OTP?</div>
+              <div class="card-desc" data-i18n="sosCardDesc">Call India's National Cyber Crime Helpline 1930 right away to freeze fraudulent transfers, then submit your complaint online.</div>
+              <button class="btn btn-danger" onclick="openSosConfirm()" data-i18n="call1930Btn">Call 1930 Cyber Helpline</button>
+              <a class="btn btn-outline" href="https://www.cybercrime.gov.in/" target="_blank" rel="noopener noreferrer" data-i18n="portalBtn">Open cybercrime.gov.in Portal</a>
+              <div id="sosDialFeedback"></div>
+            </div>
+
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <div class="card-title" style="font-size:15px;" data-i18n="sosStepsTitle">Voice-Guided Emergency Steps</div>
+                <button class="btn btn-sm" onclick="speakSosGuidance()" data-i18n="playAudioBtn">Play Audio</button>
+              </div>
+              <div id="sosStepsList" style="font-size:13px; color:var(--muted); line-height:1.55; margin-top:8px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- APP 7: FULL BAIT WEB APP INSIDE PHONE -->
+        <div id="os-bait" class="os-app" style="position:relative;">
+          <div class="app-topbar">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <button id="baitBackBtn" class="icon-btn" style="display:none;" onclick="navigateBait('home')" aria-label="Back">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <div>
+                <div style="font-size:20px; font-weight:800; color:var(--navy); letter-spacing:-0.4px;">BAIT</div>
+                <div style="font-size:11px; color:var(--muted);" data-i18n="tagline">Before you Act, Investigate &amp; Think</div>
+              </div>
+            </div>
+            <button class="icon-btn" onclick="openApp('settings')" aria-label="Settings">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </button>
+          </div>
+
+          <div class="app-scroll" style="padding-bottom:96px;">
+            <!-- BAIT Home (4 Cards) -->
+            <div id="bait-view-home" class="bait-view active">
+              <div class="card card-clickable" onclick="navigateBait('messages')">
+                <div class="card-icon">
+                  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </div>
+                <div class="card-title" data-i18n="msgTitle">Message Protection</div>
+                <div class="card-desc" data-i18n="msgDesc">Check suspicious SMS &amp; links with auto-scan warnings.</div>
+              </div>
+              <div class="card card-clickable" onclick="navigateBait('calls')">
+                <div class="card-icon">
+                  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </div>
+                <div class="card-title" data-i18n="callTitle">Caller Safety</div>
+                <div class="card-desc" data-i18n="callDesc">Identify suspected spam calls and view caller reputation.</div>
+              </div>
+              <div class="card card-clickable" onclick="navigateBait('voice')">
+                <div class="card-icon">
+                  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+                </div>
+                <div class="card-title" data-i18n="voiceTitle">Talk to BAIT</div>
+                <div class="card-desc" data-i18n="voiceDesc">Ask questions in English, Kannada, or Hindi.</div>
+              </div>
+              <div class="card card-clickable" onclick="navigateBait('learn')">
+                <div class="card-icon">
+                  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                </div>
+                <div class="card-title" data-i18n="learnTitle">Learn &amp; Practice</div>
+                <div class="card-desc" data-i18n="learnDesc">Scenario scenes, clean simulations, visual guides &amp; YouTube videos.</div>
+              </div>
+            </div>
+
+            <!-- BAIT Message Protection -->
+            <div id="bait-view-messages" class="bait-view">
+              <div class="card">
+                <div class="card-title" data-i18n="checkMsgTitle">Check a Message</div>
+                <div class="card-desc" data-i18n="checkMsgDesc">Paste any SMS or URL below — auto-scan runs automatically.</div>
+                <textarea id="baitSmsInput" rows="3" oninput="scheduleBaitAutoScan()" placeholder="Paste suspicious SMS or URL here..."></textarea>
+                <button class="btn" id="baitAnalyzeBtn" onclick="analyzeBaitInputUI(false)" data-i18n="analyzeBtn">Analyze Message</button>
+                <div id="baitSmsResult"></div>
+              </div>
+              <div class="card">
+                <div class="pill" data-i18n="latestAlertPill">Latest Phone Alert</div>
+                <div class="card-title" style="font-size:15px;" id="baitRecentSender">No alerts yet</div>
+                <div class="alert-box alert-safe" id="baitRecentBody">Incoming alerts scanned on your virtual phone appear here.</div>
+              </div>
+            </div>
+
+            <!-- BAIT Caller Safety -->
+            <div id="bait-view-calls" class="bait-view">
+              <div class="card">
+                <div class="card-title" data-i18n="lookupTitle">Lookup Phone Number</div>
+                <div class="card-desc" data-i18n="lookupDesc">Check lawful caller reputation &amp; TRAI 140/1600 series.</div>
+                <input type="text" id="baitPhoneInput" placeholder="e.g. 1600123456 or +91 9876543210" />
+                <button class="btn" id="baitCallerBtn" onclick="checkBaitCallerUI()" data-i18n="checkNumberBtn">Check Number</button>
+                <div id="baitCallerResult"></div>
+              </div>
+            </div>
+
+            <!-- BAIT AI Assistant (Free AI + All-Language Voice) -->
+            <div id="bait-view-voice" class="bait-view">
+              <div class="card">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                  <div class="card-title" data-i18n="askBaitTitle" style="margin-bottom:0;">Ask BAIT Safely</div>
+                  <span class="pill" id="aiProviderBadge" style="margin-bottom:0;">Free AI Ready</span>
+                </div>
+                <div id="baitAiContextBanner" style="display:none;" class="alert-box alert-warn"></div>
+                <div style="margin-top:8px;">
+                  <label style="font-size:11.5px; font-weight:600; color:var(--muted);" data-i18n="voiceAiLangLabel">AI Voice &amp; Reply Language (All Languages)</label>
+                  <select id="aiLangSelect" style="margin-top:4px;" onchange="updateAiQuickButtons()">
+                    <option value="en">English</option>
+                    <option value="kn">ಕನ್ನಡ (Kannada)</option>
+                    <option value="hi">हिन्दी (Hindi)</option>
+                    <option value="ta">தமிழ் (Tamil)</option>
+                    <option value="te">తెలుగు (Telugu)</option>
+                    <option value="bn">বাংলা (Bengali)</option>
+                    <option value="mr">मराठी (Marathi)</option>
+                    <option value="gu">ગુજરાતી (Gujarati)</option>
+                    <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+                    <option value="ml">മലയാളം (Malayalam)</option>
+                    <option value="ur">اردو (Urdu)</option>
+                    <option value="es">Español</option>
+                    <option value="fr">Français</option>
+                    <option value="ar">العربية (Arabic)</option>
+                  </select>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:8px;">
+                  <button class="btn btn-outline btn-sm" style="width:100%;" id="quickOtpBtn" onclick="askQuickQuestion('otp')" data-i18n="qOtp">OTP Scam?</button>
+                  <button class="btn btn-outline btn-sm" style="width:100%;" id="quickEmergBtn" onclick="askQuickQuestion('emergency')" data-i18n="qFake">Lost Money?</button>
+                </div>
+                <input type="text" id="baitChatInput" placeholder="Ask any cyber safety question..." onkeydown="if(event.key==='Enter'){sendBaitChat();}" />
+                <button class="btn" onclick="sendBaitChat()" data-i18n="sendBtn">Send Question</button>
+              </div>
+              <div id="baitChatLog" style="display:flex; flex-direction:column;">
+                <div class="chat-bubble chat-ai" data-i18n="aiGreeting">Hello! I am BAIT. I will never ask for your password, PIN, or OTP. How can I help you today?</div>
+              </div>
+            </div>
+
+            <!-- BAIT UPGRADED LEARNING CENTER (SCENES + SIMULATE + VISUAL IMAGE GUIDES + YOUTUBE VIDEOS) -->
+            <div id="bait-view-learn" class="bait-view">
+              <div class="seg-tabs">
+                <button class="seg-tab active" id="ltab-scenes" onclick="switchLearnTab('scenes')" data-i18n="ltabScenes">Scenes</button>
+                <button class="seg-tab" id="ltab-sim" onclick="switchLearnTab('sim')" data-i18n="ltabSim">Simulate</button>
+                <button class="seg-tab" id="ltab-visual" onclick="switchLearnTab('visual')" data-i18n="ltabVisual">Visuals</button>
+                <button class="seg-tab" id="ltab-videos" onclick="switchLearnTab('videos')" data-i18n="ltabVideos">YouTube</button>
+              </div>
+
+              <!-- 1. Scenario-Based Learning Scenes -->
+              <div id="learn-panel-scenes">
+                <div class="card">
+                  <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <div class="pill" id="sceneChannelPill" style="margin-bottom:0;">Scenario Scene</div>
+                    <span style="font-size:11px; font-weight:700; color:var(--navy);" id="sceneScoreBadge">Score: 0</span>
+                  </div>
+                  <div class="card-title" id="simTitle" style="margin-top:8px;">Loading...</div>
+                  <div class="alert-box alert-warn" id="simBody" style="margin-top:8px;">Loading scenario scene...</div>
+                  <div class="card-desc" id="simQuestion" style="margin-top:10px; font-weight:600; color:var(--text);"></div>
+                  <div id="simOptions"></div>
+                  <div id="lessonFeedbackBox"></div>
+                </div>
+              </div>
+
+              <!-- 2. Clean Simulation-Based Learning -->
+              <div id="learn-panel-sim" style="display:none;">
+                <div class="card">
+                  <div class="pill" data-i18n="simSandboxPill">Clean Scam Simulation</div>
+                  <div class="card-title" id="cleanSimTitle">Spot the Red Flags Before Tapping</div>
+                  <div class="card-desc" data-i18n="simSandboxDesc">Inspect this simulated phone alert, select the suspicious clues you spot, then test your safety decision.</div>
+                  <div class="msg-bubble" id="cleanSimMsg" style="background:var(--bg);"></div>
+                  <div style="margin-top:10px; font-size:12px; font-weight:700; color:var(--text);" data-i18n="tapCluesLabel">Tap red flags you notice:</div>
+                  <div id="cleanSimClues" style="margin-top:4px;"></div>
+                  <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;">
+                    <button class="btn btn-outline" style="margin-top:0;" onclick="evaluateCleanSim('tap')" data-i18n="simTapLink">Tap Link / Pay</button>
+                    <button class="btn" style="margin-top:0;" onclick="evaluateCleanSim('verify')" data-i18n="simVerify">Pause &amp; Verify</button>
+                  </div>
+                  <div id="cleanSimResult"></div>
+                </div>
+              </div>
+
+              <!-- 3. Visual Learning (Images + Direct Featured Videos + Voice Listen) -->
+              <div id="learn-panel-visual" style="display:none;">
+                <div id="visualImagesContainer"></div>
+                <div class="card" style="padding:13px;">
+                  <div class="pill" data-i18n="visualVideosPill">Featured Learning Videos</div>
+                  <div class="card-title" style="font-size:15px;" data-i18n="visualVideosTitle">Watch Official Scam Awareness Videos</div>
+                  <div id="visualVideosContainer" style="margin-top:8px;"></div>
+                </div>
+                <div id="learnGuides"></div>
+              </div>
+
+              <!-- 4. Direct YouTube Video Links -->
+              <div id="learn-panel-videos" style="display:none;">
+                <div class="card">
+                  <div class="pill" data-i18n="ytPill">Official YouTube Videos</div>
+                  <div class="card-title" style="font-size:15px;" data-i18n="ytHeading">Direct Cyber Safety Video Links</div>
+                  <div class="card-desc" data-i18n="ytSub">Direct CyberDost I4C &amp; NPCI awareness videos (watch directly on YouTube).</div>
+                </div>
+                <div id="youtubeLinksContainer"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Centered Floating AI Mic inside BAIT App -->
+          <div class="fab-container">
+            <button class="fab-mic" onclick="navigateBait('voice'); startVoiceInput();" aria-label="Talk to BAIT">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+            </button>
+            <div class="fab-label" id="fabLabel" data-i18n="talkLabel">Talk to BAIT</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Clean Bottom System Bar -->
+      <div class="gesture-bar-wrap">
+        <button class="os-home-btn" onclick="openApp('home')" data-i18n="sysHomeBtn">Home</button>
+        <button class="gesture-pill" onclick="openApp('home')" title="Phone Home" style="width:84px;"></button>
+        <button class="os-home-btn" onclick="startPhoneVoiceControl()" style="color:var(--navy);" data-i18n="sysVoiceBtn">Voice</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const _apiParam = new URLSearchParams(location.search).get('api');
+  if (_apiParam) localStorage.setItem('bait_api_base', _apiParam.replace(/\/$/, ''));
+  const API_BASE = localStorage.getItem('bait_api_base') || ((location.protocol === 'http:' || location.protocol === 'https:') ? '' : 'http://127.0.0.1:8000');
+  const LANG_BCP47 = {
+    en: 'en-IN', kn: 'kn-IN', hi: 'hi-IN', ta: 'ta-IN', te: 'te-IN',
+    bn: 'bn-IN', mr: 'mr-IN', gu: 'gu-IN', pa: 'pa-IN', ml: 'ml-IN',
+    ur: 'ur-IN', es: 'es-ES', fr: 'fr-FR', ar: 'ar-SA'
+  };
+
+  const I18N = {
+    en: {
+      shieldActive: 'BAIT Shield Active', tapOpenBait: 'Tap to open BAIT Safety App',
+      homeSosShortcut: 'SOS 1930 • Cyber Fraud Emergency Help', sosTapOpen: 'Open →',
+      homeSearchHint: 'Tap & Speak Command (Voice Control)',
+      appBait: 'BAIT', appWhatsapp: 'WhatsApp', appMessages: 'Messages', appPhone: 'Phone',
+      appLearn: 'Learn', appExif: 'Metadata', appPrivacySettings: 'Settings', appSos: 'SOS 1930',
+      waTitle: 'WhatsApp Shield', waSub: 'AI Scam, Link & Screenshot Guard', waCheckBtn: 'Check for Scam',
+      waAiBadge: 'AI Check for Scam', waPasteHint: 'Paste any suspicious WhatsApp forward, link, fake offer, or upload a chat screenshot.',
+      checkScamAction: 'Check for Scam', shareScreenshotBtn: 'Share Screenshot',
+      smsSub: 'Protected by BAIT Auto-Scan', openBaitBtn: 'Open BAIT',
+      phoneSub: 'Caller Safety Screening', sosShort: 'SOS 1930', dialerReady: 'Dialer Ready',
+      enterCallTitle: 'Enter or Simulate Call', callScreenHint: 'BAIT screens numbers lawfully before you answer or call back.',
+      declineBtn: 'Decline', askBaitBtn: 'Ask BAIT AI', checkRingBtn: 'Check & Screen Number',
+      exifTitle: 'Image Metadata', exifSub: 'GPS, Camera & EXIF Privacy Analyzer', uploadPhotoBtn: 'Upload Photo',
+      virtualGalleryTitle: 'Virtual Phone Gallery', galleryHint: 'Tap any photo below (or upload your own JPG/PNG) to inspect GPS, device, and timestamp metadata before sharing.',
+      settingsAppTitle: 'Phone Settings & Privacy', settingsAppSub: 'Language, Camera Access & Protection', testCamBtn: 'Test Cam Alert',
+      phoneLangPill: 'Phone System Language', chooseLangTitle: 'Choose Virtual Phone Language',
+      chooseLangDesc: 'Updates the entire phone OS, apps, alerts, and AI assistant.',
+      autoScanSetting: 'Auto-Scan SMS & WhatsApp', autoScanSettingDesc: 'Detect phishing links & scams automatically',
+      ttsSetting: 'Read Alerts Aloud', ttsSettingDesc: 'Voice warnings & SOS audio guidance',
+      camMonitorPill: 'Background Camera Monitor', checkNowBtn: 'Check Browser', revokeBgCamBtn: 'Revoke All Background Camera Access',
+      sosTitle: 'SOS Cyber Safety', sosSub: 'Immediate Fraud Help • India 1930', voiceGuideBtn: 'Voice Guide',
+      sosGoldenHour: 'Golden Hour Fraud Response', sosCardTitle: 'Lost money or shared OTP?',
+      sosCardDesc: 'Call India\'s National Cyber Crime Helpline 1930 right away to freeze fraudulent transfers, then submit your complaint online.',
+      call1930Btn: 'Call 1930 Cyber Helpline', portalBtn: 'Open cybercrime.gov.in Portal',
+      sosStepsTitle: 'Voice-Guided Emergency Steps', playAudioBtn: 'Play Audio',
+      sosConfirmBadge: 'Confirm Emergency Call', sosConfirmTitle: 'Dial 1930 Cyber Fraud Helpline?',
+      sosConfirmBody: 'You are about to dial India\'s official Cyber Crime Helpline (1930). Only confirm if you want to place the call.',
+      cancelBtn: 'Cancel', confirmCallBtn: 'Call 1930 Now',
+      tagline: 'Before you Act, Investigate & Think', talkLabel: 'Talk to BAIT',
+      msgTitle: 'Message Protection', msgDesc: 'Check suspicious SMS & links with auto-scan warnings.',
+      callTitle: 'Caller Safety', callDesc: 'Identify suspected spam calls and view caller reputation.',
+      voiceTitle: 'Talk to BAIT', voiceDesc: 'Ask questions in English, Kannada, or Hindi.',
+      learnTitle: 'Learn & Practice', learnDesc: 'Scenario scenes, clean simulations, visual guides & YouTube videos.',
+      checkMsgTitle: 'Check a Message', checkMsgDesc: 'Paste any SMS or URL below — auto-scan runs automatically.',
+      analyzeBtn: 'Analyze Message', latestAlertPill: 'Latest Phone Alert',
+      lookupTitle: 'Lookup Phone Number', lookupDesc: 'Check lawful caller reputation & TRAI 140/1600 series.',
+      checkNumberBtn: 'Check Number', askBaitTitle: 'Ask BAIT Safely',
+      qOtp: '"What is an OTP scam?"', qFake: '"Is the latest message fake?"', sendBtn: 'Send Question',
+      aiGreeting: 'Hello! I am BAIT. I will never ask for your password, PIN, or OTP. How can I help you today?',
+      ltabScenes: 'Scenes', ltabSim: 'Simulate', ltabVisual: 'Visuals', ltabVideos: 'YouTube',
+      simSandboxPill: 'Clean Scam Simulation', simSandboxDesc: 'Inspect this simulated phone alert, select the suspicious clues you spot, then test your safety decision.',
+      tapCluesLabel: 'Tap red flags you notice:', simTapLink: 'Tap Link / Pay', simVerify: 'Pause & Verify',
+      visualGuidePill: 'Visual Scam Anatomy', visualSmsTitle: 'Anatomy of a Fake Bank KYC SMS',
+      visualUpiTitle: 'Visual Rule: UPI PIN is Only to Send Money',
+      ytPill: 'Official YouTube Videos', ytHeading: 'Direct Cyber Safety Video Links',
+      ytSub: 'Direct CyberDost I4C & NPCI awareness videos (watch directly on YouTube).',
+      visualVideosPill: 'Featured Learning Videos', visualVideosTitle: 'Watch Official Scam Awareness Videos',
+      voiceAiLangLabel: 'AI Voice & Reply Language (All Languages)',
+      sysHomeBtn: 'Phone Home', sysVoiceBtn: 'Voice Control', sysBaitBtn: 'BAIT App',
+      sosStepsHtml: '<ol style="padding-left:18px;"><li><strong>Stop &amp; Freeze:</strong> Stop chatting and never share OTP, UPI PIN, or remote-access apps.</li><li><strong>Call 1930 Immediately:</strong> Report financial fraud within the first hour so banks can hold funds.</li><li><strong>File Online Complaint:</strong> Submit transaction ID, screenshots, and sender numbers at cybercrime.gov.in.</li><li><strong>Secure Accounts:</strong> Call your bank\'s official card-block number and change passwords.</li></ol>',
+      sosAudioText: 'Emergency cyber safety guide. Step one: stop talking to the scammer and never share OTP or PIN. Step two: confirm and call 1930 immediately to freeze fraudulent transfers. Step three: report screenshots and transaction IDs on cybercrime.gov.in.'
+    },
+    kn: {
+      shieldActive: 'BAIT ರಕ್ಷಣೆ ಸಕ್ರಿಯವಾಗಿದೆ', tapOpenBait: 'BAIT ಸುರಕ್ಷತಾ ಆ್ಯಪ್ ತೆರೆಯಿರಿ',
+      homeSosShortcut: 'SOS 1930 • ಸೈಬರ್ ವಂಚನೆ ತುರ್ತು ಸಹಾಯ', sosTapOpen: 'ತೆರೆಯಿರಿ →',
+      homeSearchHint: 'ಮಾತನಾಡಿ ನಿಯಂತ್ರಿಸಿ (ಧ್ವನಿ ಆಜ್ಞೆ)',
+      appBait: 'BAIT', appWhatsapp: 'ವಾಟ್ಸಾಪ್', appMessages: 'ಸಂದೇಶಗಳು', appPhone: 'ಫೋನ್',
+      appLearn: 'ಕಲಿಕೆ', appExif: 'ಮೆಟಾಡೇಟಾ', appPrivacySettings: 'ಸೆಟ್ಟಿಂಗ್ಸ್', appSos: 'SOS 1930',
+      waTitle: 'ವಾಟ್ಸಾಪ್ ರಕ್ಷಣೆ', waSub: 'AI ವಂಚನೆ, ಲಿಂಕ್ ಮತ್ತು ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ತಪಾಸಣೆ', waCheckBtn: 'ವಂಚನೆ ಪರೀಕ್ಷಿಸಿ',
+      waAiBadge: 'AI ವಂಚನೆ ತಪಾಸಣೆ', waPasteHint: 'ಅನುಮಾನಾಸ್ಪದ ವಾಟ್ಸಾಪ್ ಸಂದೇಶ, ಲಿಂಕ್ ಪೇಸ್ಟ್ ಮಾಡಿ ಅಥವಾ ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ.',
+      checkScamAction: 'ವಂಚನೆ ಪರೀಕ್ಷಿಸಿ', shareScreenshotBtn: 'ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಹಂಚಿ',
+      smsSub: 'BAIT ಸ್ವಯಂ-ಸ್ಕ್ಯಾನ್ ರಕ್ಷಣೆ', openBaitBtn: 'BAIT ತೆರೆಯಿರಿ',
+      phoneSub: 'ಕರೆ ಸುರಕ್ಷತಾ ಪರಿಶೀಲನೆ', sosShort: 'SOS 1930', dialerReady: 'ಡಯಲರ್ ಸಿದ್ಧವಾಗಿದೆ',
+      enterCallTitle: 'ಸಂಖ್ಯೆ ನಮೂದಿಸಿ ಅಥವಾ ಕರೆ ಪರೀಕ್ಷಿಸಿ', callScreenHint: 'ಕರೆ ಸ್ವೀಕರಿಸುವ ಮುನ್ನ BAIT ಕಾನೂನುಬದ್ಧವಾಗಿ ಪರಿಶೀಲಿಸುತ್ತದೆ.',
+      declineBtn: 'ತಿರಸ್ಕರಿಸಿ', askBaitBtn: 'BAIT AI ಕೇಳಿ', checkRingBtn: 'ನಂಬರ್ ಪರಿಶೀಲಿಸಿ',
+      exifTitle: 'ಚಿತ್ರದ ಮೆಟಾಡೇಟಾ', exifSub: 'GPS, ಕ್ಯಾಮೆರಾ ಮತ್ತು EXIF ಗೌಪ್ಯತೆ ವಿಶ್ಲೇಷಕ', uploadPhotoBtn: 'ಫೋಟೋ ಅಪ್‌ಲೋಡ್',
+      virtualGalleryTitle: 'ವರ್ಚುವಲ್ ಫೋನ್ ಗ್ಯಾಲರಿ', galleryHint: 'ಹಂಚುವ ಮೊದಲು GPS ಮತ್ತು ಸಾಧನದ ಮಾಹಿತಿಯನ್ನು ಪರಿಶೀಲಿಸಲು ಕೆಳಗಿನ ಫೋಟೋ ಒತ್ತಿರಿ.',
+      settingsAppTitle: 'ಫೋನ್ ಸೆಟ್ಟಿಂಗ್ಸ್ ಮತ್ತು ಗೌಪ್ಯತೆ', settingsAppSub: 'ಭಾಷೆ, ಕ್ಯಾಮೆರಾ ಪ್ರವೇಶ ಮತ್ತು ರಕ್ಷಣೆ', testCamBtn: 'ಕ್ಯಾಮೆರಾ ಪರೀಕ್ಷೆ',
+      phoneLangPill: 'ಫೋನ್ ಸಿಸ್ಟಮ್ ಭಾಷೆ', chooseLangTitle: 'ವರ್ಚುವಲ್ ಫೋನ್ ಭಾಷೆ ಆಯ್ಕೆಮಾಡಿ',
+      chooseLangDesc: 'ಇಡೀ ಫೋನ್ ಆ್ಯಪ್‌ಗಳು, ಎಚ್ಚರಿಕೆಗಳು ಮತ್ತು AI ಸಹಾಯಕವನ್ನು ನವೀಕರಿಸುತ್ತದೆ.',
+      autoScanSetting: 'SMS ಮತ್ತು ವಾಟ್ಸಾಪ್ ಸ್ವಯಂ-ಸ್ಕ್ಯಾನ್', autoScanSettingDesc: 'ವಂಚನೆ ಲಿಂಕ್‌ಗಳನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಪತ್ತೆಹಚ್ಚಿ',
+      ttsSetting: 'ಎಚ್ಚರಿಕೆಗಳನ್ನು ಜೋರಾಗಿ ಓದಿ', ttsSettingDesc: 'ಧ್ವನಿ ಎಚ್ಚರಿಕೆ ಮತ್ತು SOS ಮಾರ್ಗದರ್ಶನ',
+      camMonitorPill: 'ಹಿನ್ನೆಲೆ ಕ್ಯಾಮೆರಾ ಮೇಲ್ವಿಚಾರಣೆ', checkNowBtn: 'ಬ್ರೌಸರ್ ಪರಿಶೀಲಿಸಿ', revokeBgCamBtn: 'ಎಲ್ಲಾ ಹಿನ್ನೆಲೆ ಕ್ಯಾಮೆರಾ ಪ್ರವೇಶ ರದ್ದುಮಾಡಿ',
+      sosTitle: 'SOS ಸೈಬರ್ ಸುರಕ್ಷತೆ', sosSub: 'ತಕ್ಷಣದ ವಂಚನೆ ಸಹಾಯ • ಭಾರತ 1930', voiceGuideBtn: 'ಧ್ವನಿ ಮಾರ್ಗದರ್ಶಿ',
+      sosGoldenHour: 'ತುರ್ತು ವಂಚನೆ ಪ್ರತಿಕ್ರಿಯೆ', sosCardTitle: 'ಹಣ ಕಳೆದುಕೊಂಡಿದ್ದೀರಾ ಅಥವಾ OTP ಹಂಚಿದ್ದೀರಾ?',
+      sosCardDesc: 'ವಂಚನೆ ಹಣ ವರ್ಗಾವಣೆಯನ್ನು ತಡೆಯಲು ತಕ್ಷಣ 1930 ಗೆ ಕರೆ ಮಾಡಿ, ನಂತರ cybercrime.gov.in ನಲ್ಲಿ ದೂರು ದಾಖಲಿಸಿ.',
+      call1930Btn: '1930 ಸೈಬರ್ ಸಹಾಯವಾಣಿಗೆ ಕರೆ ಮಾಡಿ', portalBtn: 'cybercrime.gov.in ಪೋರ್ಟಲ್ ತೆರೆಯಿರಿ',
+      sosStepsTitle: 'ಧ್ವನಿ ಮಾರ್ಗದರ್ಶಿತ ತುರ್ತು ಕ್ರಮಗಳು', playAudioBtn: 'ಆಡಿಯೋ ಕೇಳಿ',
+      sosConfirmBadge: 'ತುರ್ತು ಕರೆ ದೃಢೀಕರಿಸಿ', sosConfirmTitle: '1930 ಸೈಬರ್ ಸಹಾಯವಾಣಿಗೆ ಕರೆ ಮಾಡುವುದೇ?',
+      sosConfirmBody: 'ನೀವು ಭಾರತದ ಅಧಿಕೃತ ಸೈಬರ್ ಸಹಾಯವಾಣಿ (1930) ಗೆ ಕರೆ ಮಾಡುತ್ತಿದ್ದೀರಿ. ಮುಂದುವರಿಸಲು ದೃಢೀಕರಿಸಿ.',
+      cancelBtn: 'ರದ್ದುಮಾಡಿ', confirmCallBtn: 'ಈಗ 1930 ಕರೆ ಮಾಡಿ',
+      tagline: 'ಕಾರ್ಯನಿರ್ವಹಿಸುವ ಮೊದಲು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಯೋಚಿಸಿ', talkLabel: 'BAIT ಜೊತೆ ಮಾತನಾಡಿ',
+      msgTitle: 'ಸಂದೇಶ ರಕ್ಷಣೆ', msgDesc: 'ಅನುಮಾನಾಸ್ಪದ SMS ಮತ್ತು ಲಿಂಕ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.',
+      callTitle: 'ಕರೆ ಸುರಕ್ಷತೆ', callDesc: 'ಸ್ಪ್ಯಾಮ್ ಕರೆಗಳನ್ನು ಗುರುತಿಸಿ.',
+      voiceTitle: 'BAIT ಜೊತೆ ಮಾತನಾಡಿ', voiceDesc: 'ಕನ್ನಡ, ಇಂಗ್ಲಿಷ್ ಅಥವಾ ಹಿಂದಿಯಲ್ಲಿ ಕೇಳಿ.',
+      learnTitle: 'ಕಲಿಯಿರಿ ಮತ್ತು ಅಭ್ಯಾಸ ಮಾಡಿ', learnDesc: 'ಸನ್ನಿವೇಶ ದೃಶ್ಯಗಳು, ಸಿಮ್ಯುಲೇಶನ್ ಮತ್ತು YouTube ವೀಡಿಯೊಗಳು.',
+      checkMsgTitle: 'ಸಂದೇಶವನ್ನು ಪರಿಶೀಲಿಸಿ', checkMsgDesc: 'ಪರಿಶೀಲಿಸಲು SMS ಅಥವಾ ಲಿಂಕ್ ಪೇಸ್ಟ್ ಮಾಡಿ.',
+      analyzeBtn: 'ಸಂದೇಶ ಪರಿಶೀಲಿಸಿ', latestAlertPill: 'ಇತ್ತೀಚಿನ ಎಚ್ಚರಿಕೆ',
+      lookupTitle: 'ಫೋನ್ ನಂಬರ್ ಪರಿಶೀಲಿಸಿ', lookupDesc: 'ಕಾನೂನುಬದ್ಧ ಕರೆ ವಿವರ ಮತ್ತು TRAI 140/1600 ಪರಿಶೀಲಿಸಿ.',
+      checkNumberBtn: 'ನಂಬರ್ ಪರಿಶೀಲಿಸಿ', askBaitTitle: 'BAIT ಅನ್ನು ಸುರಕ್ಷಿತವಾಗಿ ಕೇಳಿ',
+      qOtp: '"OTP ವಂಚನೆ ಎಂದರೇನು?"', qFake: '"ಈ ಸಂದೇಶ ನಕಲಿಯೇ?"', sendBtn: 'ಪ್ರಶ್ನೆ ಕಳುಹಿಸಿ',
+      aiGreeting: 'ನಮಸ್ಕಾರ! ನಾನು BAIT. ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್, PIN ಅಥವಾ OTP ಅನ್ನು ನಾನು ಎಂದಿಗೂ ಕೇಳುವುದಿಲ್ಲ.',
+      ltabScenes: 'ದೃಶ್ಯಗಳು', ltabSim: 'ಅಭ್ಯಾಸ', ltabVisual: 'ಚಿತ್ರಗಳು', ltabVideos: 'YouTube',
+      simSandboxPill: 'ಶುದ್ಧ ವಂಚನೆ ಸಿಮ್ಯುಲೇಶನ್', simSandboxDesc: 'ಈ ಸಿಮ್ಯುಲೇಟೆಡ್ ಎಚ್ಚರಿಕೆಯಲ್ಲಿ ಅಪಾಯದ ಸೂಚನೆಗಳನ್ನು ಆರಿಸಿ ಪರೀಕ್ಷಿಸಿ.',
+      tapCluesLabel: 'ನೀವು ಗಮನಿಸಿದ ಎಚ್ಚರಿಕೆ ಚಿಹ್ನೆಗಳನ್ನು ಒತ್ತಿರಿ:', simTapLink: 'ಲಿಂಕ್ ಒತ್ತಿ / ಪಾವತಿಸಿ', simVerify: 'ನಿಲ್ಲಿಸಿ ಮತ್ತು ಪರಿಶೀಲಿಸಿ',
+      visualGuidePill: 'ದೃಶ್ಯ ವಂಚನೆ ಮಾರ್ಗದರ್ಶಿ', visualSmsTitle: 'ನಕಲಿ ಬ್ಯಾಂಕ್ KYC SMS ಗುರುತಿಸುವುದು ಹೇಗೆ',
+      visualUpiTitle: 'ನಿಯಮ: ಹಣ ಪಡೆಯಲು UPI PIN ಅಗತ್ಯವಿಲ್ಲ',
+      ytPill: 'ಅಧಿಕೃತ YouTube ವೀಡಿಯೊಗಳು', ytHeading: 'ನೇರ ಸೈಬರ್ ಸುರಕ್ಷತಾ ವೀಡಿಯೊ ಲಿಂಕ್‌ಗಳು',
+      ytSub: 'CyberDost I4C ಮತ್ತು NPCI ನೇರ ವೀಡಿಯೊಗಳು.',
+      visualVideosPill: 'ಪ್ರಮುಖ ಕಲಿಕಾ ವೀಡಿಯೊಗಳು', visualVideosTitle: 'ಅಧಿಕೃತ ವಂಚನೆ ಜಾಗೃತಿ ವೀಡಿಯೊಗಳನ್ನು ನೋಡಿ',
+      voiceAiLangLabel: 'AI ಧ್ವನಿ ಮತ್ತು ಉತ್ತರದ ಭಾಷೆ (ಎಲ್ಲಾ ಭಾಷೆಗಳು)',
+      sysHomeBtn: 'ಫೋನ್ ಹೋಮ್', sysVoiceBtn: 'ಧ್ವನಿ ನಿಯಂತ್ರಣ', sysBaitBtn: 'BAIT ಆ್ಯಪ್',
+      sosStepsHtml: '<ol style="padding-left:18px;"><li><strong>ನಿಲ್ಲಿಸಿ:</strong> OTP, UPI PIN ಅಥವಾ ಸ್ಕ್ರೀನ್ ಹಂಚಿಕೆ ಆ್ಯಪ್ ಹಂಚಬೇಡಿ.</li><li><strong>1930 ಗೆ ಕರೆ ಮಾಡಿ:</strong> ಹಣ ಕಳೆದುಕೊಂಡ ತಕ್ಷಣ ಕರೆ ಮಾಡಿ ಖಾತೆ ಸ್ಥಗಿತಗೊಳಿಸಿ.</li><li><strong>cybercrime.gov.in:</strong> ವಹಿವಾಟು ಸಂಖ್ಯೆ ಮತ್ತು ಸ್ಕ್ರೀನ್‌ಶಾಟ್‌ಗಳೊಂದಿಗೆ ದೂರು ದಾಖಲಿಸಿ.</li><li><strong>ಬ್ಯಾಂಕ್ ಎಚ್ಚರಿಸಿ:</strong> ಕಾರ್ಡ್/UPI ಬ್ಲಾಕ್ ಮಾಡಿ.</li></ol>',
+      sosAudioText: 'ತುರ್ತು ಸೈಬರ್ ಸುರಕ್ಷತಾ ಮಾರ್ಗದರ್ಶಿ. ಮೊದಲನೆಯದಾಗಿ ವಂಚಕರೊಂದಿಗೆ ಮಾತನಾಡುವುದನ್ನು ನಿಲ್ಲಿಸಿ ಮತ್ತು OTP ಹಂಚಬೇಡಿ. ಎರಡನೆಯದಾಗಿ ತಕ್ಷಣ 1930 ಗೆ ಕರೆ ಮಾಡಿ. ಮೂರನೆಯದಾಗಿ cybercrime.gov.in ನಲ್ಲಿ ದೂರು ದಾಖಲಿಸಿ.'
+    },
+    hi: {
+      shieldActive: 'BAIT सुरक्षा सक्रिय है', tapOpenBait: 'BAIT सुरक्षा ऐप खोलने के लिए टैप करें',
+      homeSosShortcut: 'SOS 1930 • साइबर धोखाधड़ी आपातकालीन सहायता', sosTapOpen: 'खोलें →',
+      homeSearchHint: 'बोलकर चलाएं (वॉइस कंट्रोल)',
+      appBait: 'BAIT', appWhatsapp: 'व्हाट्सएप', appMessages: 'संदेश', appPhone: 'फ़ोन',
+      appLearn: 'सीखें', appExif: 'मेटाडेटा', appPrivacySettings: 'सेटिंग्स', appSos: 'SOS 1930',
+      waTitle: 'व्हाट्सएप सुरक्षा', waSub: 'AI घोटाला, लिंक और स्क्रीनशॉट जांच', waCheckBtn: 'घोटाला जांचें',
+      waAiBadge: 'AI घोटाला जांच', waPasteHint: 'संदिग्ध व्हाट्सएप संदेश, लिंक पेस्ट करें या स्क्रीनशॉट अपलोड करें।',
+      checkScamAction: 'घोटाला जांचें', shareScreenshotBtn: 'स्क्रीनशॉट साझा करें',
+      smsSub: 'BAIT ऑटो-स्कैन द्वारा सुरक्षित', openBaitBtn: 'BAIT खोलें',
+      phoneSub: 'कॉलर सुरक्षा जांच', sosShort: 'SOS 1930', dialerReady: 'डायलर तैयार है',
+      enterCallTitle: 'नंबर दर्ज करें या कॉल जांचें', callScreenHint: 'कॉल उठाने से पहले BAIT नंबर की जांच करता है।',
+      declineBtn: 'अस्वीकार करें', askBaitBtn: 'BAIT AI से पूछें', checkRingBtn: 'नंबर जांचें',
+      exifTitle: 'इमेज मेटाडेटा', exifSub: 'GPS, कैमरा और EXIF गोपनीयता जांच', uploadPhotoBtn: 'फोटो अपलोड करें',
+      virtualGalleryTitle: 'वर्चुअल फोन गैलरी', galleryHint: 'शेयर करने से पहले GPS और डिवाइस जानकारी देखने के लिए नीचे किसी भी फोटो पर टैप करें।',
+      settingsAppTitle: 'फोन सेटिंग्स और गोपनीयता', settingsAppSub: 'भाषा, कैमरा एक्सेस और सुरक्षा', testCamBtn: 'कैमरा अलर्ट टेस्ट',
+      phoneLangPill: 'फोन सिस्टम भाषा', chooseLangTitle: 'वर्चुअल फोन भाषा चुनें',
+      chooseLangDesc: 'पूरे फोन OS, ऐप्स, अलर्ट और AI सहायक की भाषा बदलता है।',
+      autoScanSetting: 'SMS और व्हाट्सएप ऑटो-स्कैन', autoScanSettingDesc: 'फ़िशिंग लिंक और घोटालों को अपने आप पकड़ें',
+      ttsSetting: 'अलर्ट बोलकर सुनाएं', ttsSettingDesc: 'वॉइस चेतावनी और SOS मार्गदर्शन',
+      camMonitorPill: 'बैकग्राउंड कैमरा मॉनिटर', checkNowBtn: 'ब्राउज़र जांचें', revokeBgCamBtn: 'सभी बैकग्राउंड कैमरा एक्सेस हटाएं',
+      sosTitle: 'SOS साइबर सुरक्षा', sosSub: 'तत्काल धोखाधड़ी सहायता • भारत 1930', voiceGuideBtn: 'वॉइस गाइड',
+      sosGoldenHour: 'गोल्डन आवर सहायता', sosCardTitle: 'पैसे कट गए या OTP साझा हो गया?',
+      sosCardDesc: 'पैसे फ्रीज़ कराने के लिए तुरंत राष्ट्रीय साइबर हेल्पलाइन 1930 पर कॉल करें, फिर cybercrime.gov.in पर शिकायत दर्ज करें।',
+      call1930Btn: '1930 साइबर हेल्पलाइन पर कॉल करें', portalBtn: 'cybercrime.gov.in पोर्टल खोलें',
+      sosStepsTitle: 'वॉइस-गाइडेड आपातकालीन कदम', playAudioBtn: 'ऑडियो सुनें',
+      sosConfirmBadge: 'आपातकालीन कॉल पुष्टि', sosConfirmTitle: '1930 साइबर हेल्पलाइन पर कॉल करें?',
+      sosConfirmBody: 'आप भारत की आधिकारिक साइबर क्राइम हेल्पलाइन (1930) डायल करने जा रहे हैं। आगे बढ़ने के लिए पुष्टि करें।',
+      cancelBtn: 'रद्द करें', confirmCallBtn: 'अभी 1930 कॉल करें',
+      tagline: 'कार्रवाई करने से पहले जांचें और सोचें', talkLabel: 'BAIT से बात करें',
+      msgTitle: 'संदेश सुरक्षा', msgDesc: 'संदिग्ध SMS और लिंक की ऑटो-स्कैन से जांच करें।',
+      callTitle: 'कॉलर सुरक्षा', callDesc: 'स्पैम कॉल की पहचान करें।',
+      voiceTitle: 'BAIT से बात करें', voiceDesc: 'हिंदी, कन्नड़ या अंग्रेजी में सवाल पूछें।',
+      learnTitle: 'सीखें और अभ्यास करें', learnDesc: 'दृश्य परिदृश्य, सिमुलेशन, विज़ुअल गाइड और YouTube वीडियो।',
+      checkMsgTitle: 'संदेश जांचें', checkMsgDesc: 'जांच के लिए नीचे कोई भी SMS या लिंक पेस्ट करें।',
+      analyzeBtn: 'संदेश जांचें', latestAlertPill: 'ताज़ा फोन अलर्ट',
+      lookupTitle: 'फोन नंबर जांचें', lookupDesc: 'कॉलर की जानकारी और TRAI 140/1600 जांचें।',
+      checkNumberBtn: 'नंबर जांचें', askBaitTitle: 'BAIT से सुरक्षित पूछें',
+      qOtp: '"OTP घोटाला क्या है?"', qFake: '"क्या यह संदेश नकली है?"', sendBtn: 'सवाल भेजें',
+      aiGreeting: 'नमस्ते! मैं BAIT हूं। मैं कभी आपका पासवर्ड, PIN या OTP नहीं पूछूंगा।',
+      ltabScenes: 'दृश्य', ltabSim: 'सिमुलेशन', ltabVisual: 'विज़ुअल', ltabVideos: 'YouTube',
+      simSandboxPill: 'स्वच्छ घोटाला सिमुलेशन', simSandboxDesc: 'इस सिमुलेटेड अलर्ट में संदिग्ध संकेत चुनें और अपना निर्णय जांचें।',
+      tapCluesLabel: 'दिखने वाले खतरे के संकेत चुनें:', simTapLink: 'लिंक खोलें / भुगतान करें', simVerify: 'रुकें और सत्यापित करें',
+      visualGuidePill: 'विज़ुअल घोटाला पहचान', visualSmsTitle: 'नकली बैंक KYC SMS की पहचान',
+      visualUpiTitle: 'नियम: पैसे पाने के लिए UPI PIN नहीं लगता',
+      ytPill: 'आधिकारिक YouTube वीडियो', ytHeading: 'सीधे साइबर सुरक्षा वीडियो लिंक',
+      ytSub: 'CyberDost I4C और NPCI के सीधे जागरूकता वीडियो।',
+      visualVideosPill: 'प्रमुख शिक्षण वीडियो', visualVideosTitle: 'आधिकारिक घोटाला जागरूकता वीडियो देखें',
+      voiceAiLangLabel: 'AI वॉइस और उत्तर की भाषा (सभी भाषाएं)',
+      sysHomeBtn: 'फोन होम', sysVoiceBtn: 'वॉइस कंट्रोल', sysBaitBtn: 'BAIT ऐप',
+      sosStepsHtml: '<ol style="padding-left:18px;"><li><strong>रुकें:</strong> OTP, UPI PIN या स्क्रीन शेयरिंग बिल्कुल न दें।</li><li><strong>1930 पर कॉल करें:</strong> धोखाधड़ी के पहले घंटे में कॉल कर रकम होल्ड कराएं।</li><li><strong>cybercrime.gov.in:</strong> ट्रांज़ैक्शन ID और स्क्रीनशॉट के साथ रिपोर्ट करें।</li><li><strong>बैंक को सूचित करें:</strong> कार्ड/UPI ब्लॉक कराएं।</li></ol>',
+      sosAudioText: 'आपातकालीन साइबर सुरक्षा मार्गदर्शन। पहला कदम: स्कैमर से बात बंद करें और OTP या PIN साझा न करें। दूसरा कदम: तुरंत 1930 पर कॉल करें। तीसरा कदम: cybercrime.gov.in पर शिकायत दर्ज करें।'
+    }
+  };
+
+  let currentLang = 'en';
+  let smsInbox = [];
+  let waChats = [];
+  let activeThreadId = null;
+  let activeWaId = null;
+  let lastPushTarget = { app: 'messages', id: null };
+  let pushTimer = null;
+  let baitAutoTimer = null;
+  let aiContextText = '';
+  let lastCallerNumber = '';
+  let learnData = null;
+  let currentSimIdx = 0;
+  let sceneScore = 0;
+  let selectedSimClues = new Set();
+
+  let virtualGallery = [
+    {
+      id: 'g1',
+      name: 'Home_Balcony_2041.jpg',
+      label: 'Balcony Photo',
+      format: 'JPEG',
+      width: 4032,
+      height: 3024,
+      gps: { latitude: 12.9716, longitude: 77.5946 },
+      capture_time: '2026-12-27 09:14:22',
+      device: 'Apple iPhone 15 Pro',
+      software: 'iOS 18.2',
+      color: '#1E3A8A'
+    },
+    {
+      id: 'g2',
+      name: 'Doc_Card_Scan_08.jpg',
+      label: 'ID Card Scan',
+      format: 'JPEG',
+      width: 3000,
+      height: 2250,
+      gps: { latitude: 28.6139, longitude: 77.2090 },
+      capture_time: '2026-12-26 17:40:05',
+      device: 'Samsung Galaxy S24',
+      software: 'OneUI 7.0',
+      color: '#991B1B'
+    },
+    {
+      id: 'g3',
+      name: 'WhatsApp_Clean_IMG.jpg',
+      label: 'Cleaned Forward',
+      format: 'JPEG',
+      width: 1280,
+      height: 960,
+      gps: null,
+      capture_time: null,
+      device: null,
+      software: null,
+      color: '#166534'
+    }
+  ];
+
+  let cameraApps = [
+    { id: 'cam1', name: 'LoanQuick APK', mode: 'background', permission: 'allow', lastAccess: '2 mins ago', risk: true },
+    { id: 'cam2', name: 'QR Scanner Lite', mode: 'background', permission: 'allow', lastAccess: '28 mins ago', risk: true },
+    { id: 'cam3', name: 'WhatsApp', mode: 'foreground', permission: 'while_using', lastAccess: 'Today, 10:15 AM', risk: false },
+    { id: 'cam4', name: 'System Camera', mode: 'foreground', permission: 'while_using', lastAccess: 'Yesterday', risk: false }
+  ];
+
+  function esc(s) {
+    return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  function logEvent(msg) {
+    const box = document.getElementById('apiEventLog');
+    const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    box.innerHTML = `<div>[${time}] ${esc(msg)}</div>` + box.innerHTML;
+  }
+
+  function updateClocks() {
+    const now = new Date();
+    const locale = currentLang === 'kn' ? 'kn-IN' : currentLang === 'hi' ? 'hi-IN' : 'en-IN';
+    const hm = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    document.getElementById('clockSmall').textContent = hm;
+    document.getElementById('clockLarge').textContent = hm;
+    document.getElementById('dateSub').textContent = now.toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long' });
+  }
+
+  function changeLanguage(lang) {
+    currentLang = I18N[lang] ? lang : 'en';
+    localStorage.setItem('bait_lang', currentLang);
+    const dict = I18N[currentLang];
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.dataset.i18n;
+      if (dict[k]) el.textContent = dict[k];
+    });
+    const aiSel = document.getElementById('aiLangSelect');
+    if (aiSel) aiSel.value = currentLang;
+    updateAiQuickButtons();
+    document.getElementById('sosStepsList').innerHTML = dict.sosStepsHtml;
+    updateClocks();
+    renderStats();
+    renderCameraMonitor();
+    renderGallery();
+    renderVisualImages();
+    if (learnData) renderLearningViews();
+    logEvent(`Phone OS language switched to ${currentLang}`);
+  }
+
+  function syncSettingsUI() {
+    const autoOn = document.getElementById('autoScanToggle').checked;
+    document.getElementById('homeShieldPill').textContent = autoOn ? I18N[currentLang].shieldActive : 'Auto-Scan Paused';
+  }
+
+  function openApp(appId, baitView) {
+    document.querySelectorAll('.os-app').forEach(a => a.classList.remove('active'));
+    document.getElementById('os-' + appId).classList.add('active');
+    if (appId === 'bait') navigateBait(baitView || 'home');
+    if (appId === 'settings') probeBrowserCamera();
+    if (appId === 'exif') renderGallery();
+  }
+
+  function navigateBait(viewId) {
+    document.querySelectorAll('.bait-view').forEach(v => v.classList.remove('active'));
+    document.getElementById('bait-view-' + viewId).classList.add('active');
+    document.getElementById('baitBackBtn').style.display = viewId === 'home' ? 'none' : 'flex';
+    if (viewId === 'learn' && !learnData) loadLearningContent();
+  }
+
+  function showPushBanner(appTitle, riskTag, headline, sub, toneClass, targetApp, id) {
+    const banner = document.getElementById('pushBanner');
+    banner.className = 'push-banner visible' + (toneClass ? ' ' + toneClass : '');
+    document.getElementById('pushAppTitle').textContent = appTitle;
+    document.getElementById('pushRiskTag').textContent = riskTag;
+    document.getElementById('pushHeadline').textContent = headline;
+    document.getElementById('pushSub').textContent = sub;
+    lastPushTarget = { app: targetApp, id };
+    clearTimeout(pushTimer);
+    pushTimer = setTimeout(() => banner.classList.remove('visible'), 6500);
+  }
+
+  function openPushTarget() {
+    document.getElementById('pushBanner').classList.remove('visible');
+    openApp(lastPushTarget.app);
+    if (lastPushTarget.app === 'messages' && lastPushTarget.id) openSmsThread(lastPushTarget.id);
+    if (lastPushTarget.app === 'whatsapp' && lastPushTarget.id) openWaThread(lastPushTarget.id);
+  }
+
+  function clientFallbackAnalyze(text) {
+    const low = String(text || '').toLowerCase();
+    const signals = [];
+    let score = 10;
+    if (/(https?:\/\/\S+|bit\.ly|\.(xyz|top|tk)\b)/i.test(low)) { score += 35; signals.push({ title: 'Suspicious or shortened link detected' }); }
+    if (/(urgent|blocked|suspended|within\s+\d+|immediately|legal notice|seized)/i.test(low)) { score += 30; signals.push({ title: 'Urgency or threat language' }); }
+    if (/(otp|pin|cvv|kyc|pan|verify)/i.test(low)) { score += 25; signals.push({ title: 'Sensitive OTP/KYC/verification request' }); }
+    if (/(pay|rs\.?\s*\d+|upi|deposit|earn\s+rs)/i.test(low)) { score += 20; signals.push({ title: 'Payment or guaranteed reward lure' }); }
+    score = Math.min(100, score);
+    const risk_level = score >= 70 ? 'high' : score >= 35 ? 'suspicious' : 'low';
+    const risk_category = risk_level === 'high' ? 'High Risk' : risk_level === 'suspicious' ? 'Suspicious' : 'Low Risk';
+    return {
+      risk_score: score,
+      risk_level,
+      risk_category,
+      signals,
+      simple_explanation: risk_level === 'low' ? 'No common scam triggers detected locally.' : 'Shows warning signs of urgency, suspicious links, or OTP/payment lures.',
+      recommended_action: risk_level === 'low' ? 'Stay cautious and verify before replying.' : 'Do not click links, pay, or share OTP/PIN. Verify inside the official app.'
+    };
+  }
+
+  async function analyzeTextBackend(text) {
+    try {
+      const res = await fetch(`${API_BASE}/mobile/message/analyze`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text, alert_level: 'balanced', language: currentLang })
+      });
+      if (!res.ok) throw new Error('fallback');
+      return await res.json();
+    } catch (_) {
+      return clientFallbackAnalyze(text);
+    }
+  }
+
+  function renderStats() {
+    const all = [...smsInbox, ...waChats];
+    const scanned = all.filter(m => m.analysis).length;
+    const flagged = all.filter(m => m.analysis && (m.analysis.risk_level === 'high' || m.analysis.risk_level === 'suspicious')).length;
+    document.getElementById('homeWidgetTitle').textContent = `${scanned} Scanned • ${flagged} Flagged`;
+    document.getElementById('smsBadgeCount').textContent = smsInbox.length;
+    document.getElementById('waBadgeCount').textContent = waChats.length;
+  }
+
+  async function receiveVirtualMessage(channel, sender, text, isSeed = false) {
+    const item = {
+      id: Date.now() + Math.floor(Math.random() * 1000),
+      channel,
+      sender: sender.trim() || 'Unknown',
+      text: text.trim(),
+      time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      analysis: null
+    };
+    if (channel === 'whatsapp') waChats.unshift(item);
+    else smsInbox.unshift(item);
+
+    renderSmsList();
+    renderWaList();
+    renderStats();
+
+    if (!isSeed) {
+      showPushBanner(channel === 'whatsapp' ? 'WhatsApp' : 'Messages', 'New', item.sender, item.text, '', channel === 'whatsapp' ? 'whatsapp' : 'messages', item.id);
+      logEvent(`Incoming ${channel.toUpperCase()} from ${item.sender}`);
+    }
+
+    if (document.getElementById('autoScanToggle').checked) {
+      try {
+        const data = await analyzeTextBackend(item.text);
+        item.analysis = data;
+        renderSmsList();
+        renderWaList();
+        renderStats();
+        updateBaitRecentCard(item.sender, data);
+        if (activeThreadId === item.id) renderSmsThread(item);
+        if (activeWaId === item.id) renderWaThread(item);
+
+        const tone = data.risk_level === 'high' ? 'danger' : data.risk_level === 'suspicious' ? 'warn' : 'safe';
+        if (!isSeed) {
+          showPushBanner(channel === 'whatsapp' ? 'WhatsApp Scam Guard' : 'BAIT Auto-Scan', `${data.risk_score}/100`, `${data.risk_category}: ${item.sender}`, data.simple_explanation || data.recommended_action, tone, channel === 'whatsapp' ? 'whatsapp' : 'messages', item.id);
+          if (data.risk_level === 'high' || data.risk_level === 'suspicious') {
+            const spokenWarn = currentLang === 'kn'
+              ? `ಎಚ್ಚರಿಕೆ. ${item.sender} ಕಳುಹಿಸಿದ ಸಂದೇಶದಲ್ಲಿ ವಂಚನೆಯ ಅಪಾಯವಿದೆ.`
+              : currentLang === 'hi'
+                ? `चेतावनी। ${item.sender} के संदेश में धोखाधड़ी का खतरा है।`
+                : `Warning. ${data.simple_explanation || ''}`;
+            speak(spokenWarn);
+          }
+        }
+        logEvent(`Scanned ${channel.toUpperCase()}: ${data.risk_category} (${data.risk_score}/100)`);
+      } catch (e) {
+        logEvent(`Scan error: ${e.message}`);
+      }
+    }
+  }
+
+  function sendCustomToPhone() {
+    const ch = document.getElementById('simChannelSelect').value;
+    const sender = document.getElementById('simSenderInput').value;
+    const text = document.getElementById('simMsgInput').value.trim();
+    if (!text) return;
+    receiveVirtualMessage(ch, sender, text, false);
+  }
+
+  /* WHATSAPP SCAM DETECTION UI */
+  function toggleWaScanner() {
+    const card = document.getElementById('waCheckerCard');
+    const isHidden = card.style.display === 'none';
+    card.style.display = isHidden ? 'block' : 'none';
+    if (isHidden) document.getElementById('waQuickInput').focus();
+  }
+
+  function renderAnalysisCardHtml(data, headingPrefix = 'Scam Alert') {
+    const cls = data.risk_level === 'high' ? 'alert-danger' : data.risk_level === 'suspicious' ? 'alert-warn' : 'alert-safe';
+    const signals = (data.signals || []).slice(0, 3).map(s => `<div>• ${esc(s.title)}</div>`).join('');
+    return `<div class="alert-box ${cls}"><strong>${esc(headingPrefix)}: ${esc(data.risk_category)} (${data.risk_score}/100)</strong><br/>${esc(data.simple_explanation || data.explanation)}${signals ? `<div style="margin-top:5px;">${signals}</div>` : ''}<div style="margin-top:5px;"><strong>Action:</strong> ${esc(data.recommended_action)}</div></div>`;
+  }
+
+  async function analyzeWaPasted() {
+    const text = document.getElementById('waQuickInput').value.trim();
+    const box = document.getElementById('waQuickResult');
+    if (!text) { box.innerHTML = `<div class="alert-box alert-warn">Paste a WhatsApp message or scam link first.</div>`; return; }
+    aiContextText = text;
+    box.innerHTML = `<div class="alert-box alert-warn">Checking with BAIT AI...</div>`;
+    try {
+      const data = await analyzeTextBackend(text);
+      box.innerHTML = renderAnalysisCardHtml(data, 'WhatsApp AI Check') + `<button class="btn btn-outline btn-sm" style="margin-top:8px;" onclick="askAiWithText()">Ask AI Assistant</button>`;
+      logEvent(`WhatsApp Check for Scam: ${data.risk_category} (${data.risk_score}/100)`);
+    } catch (err) {
+      box.innerHTML = `<div class="alert-box alert-warn">${esc(err.message)}</div>`;
+    }
+  }
+
+  async function analyzeWaScreenshot(input) {
+    const file = input.files?.[0];
+    if (!file) return;
+    const box = document.getElementById('waQuickResult');
+    box.innerHTML = `<div class="alert-box alert-warn">Scanning screenshot "${esc(file.name)}"...</div>`;
+    const form = new FormData();
+    form.append('file', file);
+    try {
+      const res = await fetch(`${API_BASE}/mobile/screenshot/analyze`, { method: 'POST', body: form });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || 'Screenshot OCR unavailable');
+      aiContextText = data.extracted_text || '';
+      document.getElementById('waQuickInput').value = aiContextText;
+      box.innerHTML = `<div class="alert-box alert-safe"><strong>OCR Text Extracted:</strong><br/>${esc(aiContextText.slice(0, 180))}</div>` + renderAnalysisCardHtml(data, 'Screenshot Verdict');
+      logEvent(`WhatsApp screenshot analyzed: ${data.risk_category}`);
+    } catch (err) {
+      box.innerHTML = `<div class="alert-box alert-warn"><strong>Screenshot OCR Note:</strong> ${esc(err.message)} You can paste the message text above and click <strong>Check for Scam</strong>.</div>`;
+    } finally {
+      input.value = '';
+    }
+  }
+
+  function renderWaList() {
+    document.getElementById('waListContainer').innerHTML = waChats.map(m => {
+      let pill = `<span class="pill" style="margin-bottom:0;">Unchecked</span>`;
+      if (m.analysis) {
+        const p = m.analysis.risk_level === 'high' ? 'pill-danger' : m.analysis.risk_level === 'suspicious' ? 'pill-warn' : 'pill-safe';
+        pill = `<span class="pill ${p}" style="margin-bottom:0;">${esc(m.analysis.risk_category)} (${m.analysis.risk_score})</span>`;
+      }
+      return `<div class="msg-row" onclick="openWaThread(${m.id})"><div class="msg-row-top"><span class="msg-sender">${esc(m.sender)}</span>${pill}</div><div class="msg-preview">${esc(m.text)}</div></div>`;
+    }).join('');
+  }
+
+  function openWaThread(id) {
+    const item = waChats.find(m => m.id === id);
+    if (!item) return;
+    activeWaId = id;
+    document.getElementById('waListContainer').style.display = 'none';
+    document.getElementById('waThreadContainer').style.display = 'block';
+    document.getElementById('waBackBtn').style.display = 'flex';
+    renderWaThread(item);
+  }
+
+  function closeWaThread() {
+    activeWaId = null;
+    document.getElementById('waListContainer').style.display = 'block';
+    document.getElementById('waThreadContainer').style.display = 'none';
+    document.getElementById('waBackBtn').style.display = 'none';
+  }
+
+  function renderWaThread(item) {
+    const box = document.getElementById('waThreadContainer');
+    const verdict = item.analysis
+      ? renderAnalysisCardHtml(item.analysis, 'WhatsApp Scam Alert')
+      : `<div class="alert-box alert-warn">Not scanned yet.</div>`;
+    box.innerHTML = `
+      <div class="card" style="padding:13px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong>${esc(item.sender)}</strong>
+          <span style="font-size:11px; color:var(--muted);">${esc(item.time)}</span>
+        </div>
+        <div class="msg-bubble">${esc(item.text)}</div>
+        ${verdict}
+        <button class="btn" onclick="recheckWaItem(${item.id})">AI Check for Scam</button>
+        <button class="btn btn-outline" onclick="askAiWithItem('whatsapp', ${item.id})">Explain with BAIT AI</button>
+      </div>`;
+  }
+
+  async function recheckWaItem(id) {
+    const item = waChats.find(m => m.id === id);
+    if (!item) return;
+    item.analysis = await analyzeTextBackend(item.text);
+    renderWaList();
+    renderWaThread(item);
+    renderStats();
+  }
+
+  /* SMS MESSAGES APP */
+  function renderSmsList() {
+    document.getElementById('smsListContainer').innerHTML = smsInbox.map(m => {
+      let pill = `<span class="pill" style="margin-bottom:0;">Unscanned</span>`;
+      if (m.analysis) {
+        const p = m.analysis.risk_level === 'high' ? 'pill-danger' : m.analysis.risk_level === 'suspicious' ? 'pill-warn' : 'pill-safe';
+        pill = `<span class="pill ${p}" style="margin-bottom:0;">${esc(m.analysis.risk_category)} (${m.analysis.risk_score})</span>`;
+      }
+      return `<div class="msg-row" onclick="openSmsThread(${m.id})"><div class="msg-row-top"><span class="msg-sender">${esc(m.sender)}</span>${pill}</div><div class="msg-preview">${esc(m.text)}</div></div>`;
+    }).join('');
+  }
+
+  function openSmsThread(id) {
+    const item = smsInbox.find(m => m.id === id);
+    if (!item) return;
+    activeThreadId = id;
+    document.getElementById('smsListContainer').style.display = 'none';
+    document.getElementById('smsThreadContainer').style.display = 'block';
+    document.getElementById('threadBackBtn').style.display = 'flex';
+    renderSmsThread(item);
+  }
+
+  function closeSmsThread() {
+    activeThreadId = null;
+    document.getElementById('smsListContainer').style.display = 'block';
+    document.getElementById('smsThreadContainer').style.display = 'none';
+    document.getElementById('threadBackBtn').style.display = 'none';
+  }
+
+  function renderSmsThread(item) {
+    const verdict = item.analysis ? renderAnalysisCardHtml(item.analysis, 'BAIT Verdict') : `<div class="alert-box alert-warn">Not scanned yet.</div>`;
+    document.getElementById('smsThreadContainer').innerHTML = `
+      <div class="card" style="padding:13px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;"><strong>${esc(item.sender)}</strong><span style="font-size:11px; color:var(--muted);">${esc(item.time)}</span></div>
+        <div class="msg-bubble">${esc(item.text)}</div>
+        ${verdict}
+        <button class="btn btn-outline" onclick="askAiWithItem('sms', ${item.id})">Ask BAIT AI About This SMS</button>
+      </div>`;
+  }
+
+  function askAiWithItem(channel, id) {
+    const item = (channel === 'whatsapp' ? waChats : smsInbox).find(m => m.id === id);
+    if (!item) return;
+    aiContextText = item.text;
+    askAiWithText();
+  }
+
+  function clearAiContext() {
+    aiContextText = '';
+    const b = document.getElementById('baitAiContextBanner');
+    if (b) { b.style.display = 'none'; b.innerHTML = ''; }
+  }
+
+  function askAiWithText() {
+    const banner = document.getElementById('baitAiContextBanner');
+    banner.style.display = 'block';
+    banner.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:center; gap:6px;"><strong>Inspecting Message</strong><button class="btn btn-outline btn-sm" onclick="clearAiContext()">Clear</button></div><div style="margin-top:4px;">${esc(aiContextText.slice(0, 140))}</div>`;
+    openApp('bait', 'voice');
+    const lang = document.getElementById('aiLangSelect')?.value || currentLang;
+    const q = lang === 'kn' ? 'ಈ ಸಂದೇಶ ಸುರಕ್ಷಿತವಾಗಿದೆಯೇ? ವಿವರಿಸಿ.' : (lang === 'hi' ? 'क्या यह संदेश सुरक्षित है? समझाएं।' : 'Is this message safe? Explain why.');
+    askBaitAI(q, lang);
+  }
+
+  /* BACKGROUND CAMERA ACCESS DETECTION (SETTINGS / PRIVACY APP) */
+  async function probeBrowserCamera() {
+    const box = document.getElementById('browserCamStatusBox');
+    let permState = 'unsupported';
+    try {
+      if (navigator.permissions?.query) {
+        const res = await navigator.permissions.query({ name: 'camera' });
+        permState = res.state;
+      }
+    } catch (_) {}
+    const hasDevices = !!(navigator.mediaDevices && navigator.mediaDevices.enumerateDevices);
+    box.className = permState === 'granted' ? 'alert-box alert-warn' : 'alert-box alert-safe';
+    box.innerHTML = `<strong>Browser Camera Probe:</strong> Permission = <strong>${esc(permState)}</strong> • MediaDevices API = <strong>${hasDevices ? 'Supported' : 'Unavailable'}</strong><br/>Background app monitoring below tracks simulated OS apps inside this virtual phone.`;
+    renderCameraMonitor();
+  }
+
+  function simulateBgCameraEvent(appName) {
+    const existing = cameraApps.find(a => a.name === appName);
+    const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    if (existing) {
+      existing.mode = 'background';
+      existing.permission = 'allow';
+      existing.lastAccess = `Just now (${nowTime})`;
+      existing.risk = true;
+    } else {
+      cameraApps.unshift({ id: 'cam' + Date.now(), name: appName, mode: 'background', permission: 'allow', lastAccess: `Just now (${nowTime})`, risk: true });
+    }
+    renderCameraMonitor();
+    showPushBanner('Privacy Alert', 'Camera', `${appName} accessed camera in background`, 'Tap to manage app camera permissions', 'danger', 'settings', null);
+    logEvent(`Background camera access detected: ${appName} at ${nowTime}`);
+  }
+
+  function setAppCameraPermission(appId, val) {
+    const app = cameraApps.find(a => a.id === appId);
+    if (!app) return;
+    app.permission = val;
+    if (val === 'block') { app.risk = false; app.mode = 'blocked'; }
+    else if (val === 'while_using') { app.risk = false; app.mode = 'foreground'; }
+    else if (app.name !== 'WhatsApp' && app.name !== 'System Camera') { app.mode = 'background'; app.risk = true; }
+    renderCameraMonitor();
+    logEvent(`Camera permission for ${app.name} -> ${val}`);
+  }
+
+  function revokeAllBackgroundCamera() {
+    cameraApps.forEach(a => {
+      if (a.mode === 'background' || a.risk) {
+        a.permission = 'block';
+        a.mode = 'blocked';
+        a.risk = false;
+      }
+    });
+    renderCameraMonitor();
+    logEvent('Revoked all background camera permissions on virtual phone.');
+  }
+
+  function renderCameraMonitor() {
+    const activeBg = cameraApps.filter(a => a.mode === 'background' && a.permission === 'allow');
+    const dot = document.getElementById('camPrivacyDot');
+    const statusBadge = document.getElementById('statusCamBadge');
+    const camBadge = document.getElementById('camAlertBadge');
+    const alertBox = document.getElementById('camPrivacyAlertBox');
+
+    if (activeBg.length > 0) {
+      dot.classList.add('active');
+      statusBadge.style.display = 'inline';
+      camBadge.style.display = 'flex';
+      alertBox.innerHTML = `<div class="alert-box alert-danger"><strong>Privacy Alert (${activeBg.length}):</strong> ${esc(activeBg.map(a => `${a.name} (${a.lastAccess})`).join(', '))} accessed the camera in the background!</div>`;
+    } else {
+      dot.classList.remove('active');
+      statusBadge.style.display = 'none';
+      camBadge.style.display = 'none';
+      alertBox.innerHTML = `<div class="alert-box alert-safe"><strong>Camera Protected:</strong> No background app currently holds active camera access.</div>`;
+    }
+
+    document.getElementById('camAppList').innerHTML = cameraApps.map(a => {
+      const pillCls = a.mode === 'background' && a.permission === 'allow' ? 'pill-danger' : a.permission === 'block' ? 'pill-safe' : 'pill-warn';
+      const statusText = a.permission === 'block' ? 'Blocked' : (a.mode === 'background' ? 'Background Active' : 'Foreground Only');
+      return `
+        <div class="toggle-row" style="flex-direction:column; align-items:stretch;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div style="font-size:13.5px; font-weight:700;">${esc(a.name)}</div>
+              <div style="font-size:11px; color:var(--muted);">Last access: ${esc(a.lastAccess)}</div>
+            </div>
+            <span class="pill ${pillCls}" style="margin-bottom:0;">${statusText}</span>
+          </div>
+          <select style="margin-top:6px; padding:7px 10px; font-size:12px;" onchange="setAppCameraPermission('${a.id}', this.value)">
+            <option value="allow" ${a.permission === 'allow' ? 'selected' : ''}>Allow Background &amp; Foreground</option>
+            <option value="while_using" ${a.permission === 'while_using' ? 'selected' : ''}>Allow Only While Using App</option>
+            <option value="block" ${a.permission === 'block' ? 'selected' : ''}>Block Camera Access</option>
+          </select>
+        </div>`;
+    }).join('');
+  }
+
+  /* IMAGE METADATA ANALYZER + VIRTUAL GALLERY */
+  function renderGallery() {
+    document.getElementById('virtualGalleryGrid').innerHTML = virtualGallery.map(img => {
+      const sensitive = Boolean(img.gps || img.device || img.capture_time);
+      const pill = sensitive ? `<span class="pill pill-danger" style="margin-bottom:0;">EXIF Risk</span>` : `<span class="pill pill-safe" style="margin-bottom:0;">Clean</span>`;
+      const thumb = img.dataUrl
+        ? `<img src="${img.dataUrl}" alt="${esc(img.name)}" style="width:100%; height:100%; object-fit:cover;"/>`
+        : `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="${img.color}" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`;
+      return `
+        <div class="gallery-card" onclick="inspectGalleryItem('${img.id}')">
+          <div class="gallery-thumb">${thumb}</div>
+          <div style="font-size:12px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(img.name)}</div>
+          <div style="margin-top:4px;">${pill}</div>
+        </div>`;
+    }).join('');
+  }
+
+  function inspectGalleryItem(id) {
+    const g = virtualGallery.find(x => x.id === id);
+    if (!g) return;
+    const fields = [];
+    if (g.gps) fields.push(`GPS Location (${g.gps.latitude}, ${g.gps.longitude})`);
+    if (g.capture_time) fields.push(`Capture Time (${g.capture_time})`);
+    if (g.device) fields.push(`Device (${g.device})`);
+    if (g.software) fields.push(`Software (${g.software})`);
+    renderExifReport({
+      sourceType: 'gallery',
+      id: g.id,
+      name: g.name,
+      format: g.format,
+      width: g.width,
+      height: g.height,
+      gps: g.gps,
+      capture_time: g.capture_time,
+      device: g.device,
+      software: g.software,
+      sensitive_fields: fields,
+      privacy_risk: g.gps ? 'high' : (fields.length ? 'suspicious' : 'low'),
+      privacy_warning: fields.length
+        ? 'Warning: Sensitive EXIF metadata detected! Sharing this photo exposes location or device details.'
+        : 'Clean photo: No sensitive GPS or device EXIF metadata present.'
+    });
+  }
+
+  let lastRealPhotoFile = null;
+  async function inspectRealPhoto(input) {
+    const file = input.files?.[0];
+    if (!file) return;
+    lastRealPhotoFile = file;
+    const box = document.getElementById('exifReportCard');
+    box.innerHTML = `<div class="card"><div class="alert-box alert-warn">Inspecting EXIF metadata for "${esc(file.name)}"...</div></div>`;
+    const form = new FormData();
+    form.append('file', file);
+    try {
+      const res = await fetch(`${API_BASE}/mobile/image/metadata`, { method: 'POST', body: form });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || 'Could not inspect image');
+      renderExifReport({ ...data, sourceType: 'upload', name: file.name });
+      logEvent(`EXIF analyzed for ${file.name}: ${data.sensitive_fields.length} sensitive tags`);
+    } catch (err) {
+      box.innerHTML = `<div class="card"><div class="alert-box alert-danger">${esc(err.message)}</div></div>`;
+    } finally {
+      input.value = '';
+    }
+  }
+
+  function renderExifReport(meta) {
+    const cls = meta.privacy_risk === 'high' ? 'alert-danger' : meta.privacy_risk === 'suspicious' ? 'alert-warn' : 'alert-safe';
+    const removeBtn = meta.sensitive_fields.length
+      ? (meta.sourceType === 'gallery'
+          ? `<button class="btn" onclick="stripGalleryItem('${meta.id}')">Remove Metadata</button>`
+          : `<button class="btn" onclick="stripRealUploadedPhoto()">Remove Metadata &amp; Download Clean Copy</button>`)
+      : '';
+    const downloadBtn = meta.cleaned_data_url
+      ? `<a class="btn btn-outline" href="${meta.cleaned_data_url}" download="clean_${esc(meta.name)}">Download Metadata-Free Photo</a>`
+      : '';
+    document.getElementById('exifReportCard').innerHTML = `
+      <div class="card" style="padding:14px;">
+        <div class="card-title" style="font-size:15px;">${esc(meta.name)}</div>
+        <div style="font-size:12px; color:var(--muted);">${esc(meta.format)} • ${meta.width}×${meta.height}</div>
+        <div class="alert-box ${cls}"><strong>${esc(meta.privacy_warning)}</strong></div>
+        <div style="font-size:12.5px; margin-top:10px; line-height:1.6;">
+          <div>• <strong>GPS:</strong> ${meta.gps ? `${meta.gps.latitude}, ${meta.gps.longitude}` : 'None'}</div>
+          <div>• <strong>Capture Time:</strong> ${esc(meta.capture_time || 'None')}</div>
+          <div>• <strong>Device:</strong> ${esc(meta.device || 'None')}</div>
+          <div>• <strong>Software:</strong> ${esc(meta.software || 'None')}</div>
+        </div>
+        ${removeBtn}
+        ${downloadBtn}
+      </div>`;
+  }
+
+  function stripGalleryItem(id) {
+    const g = virtualGallery.find(x => x.id === id);
+    if (!g) return;
+    g.gps = null;
+    g.capture_time = null;
+    g.device = null;
+    g.software = null;
+    renderGallery();
+    inspectGalleryItem(id);
+    logEvent(`Removed EXIF metadata from virtual photo ${g.name}`);
+  }
+
+  async function stripRealUploadedPhoto() {
+    if (!lastRealPhotoFile) return;
+    const form = new FormData();
+    form.append('file', lastRealPhotoFile);
+    try {
+      const res = await fetch(`${API_BASE}/mobile/image/strip-metadata`, { method: 'POST', body: form });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || 'Could not strip metadata');
+      virtualGallery.unshift({
+        id: 'clean-' + Date.now(),
+        name: 'clean_' + lastRealPhotoFile.name,
+        label: 'Cleaned Photo',
+        format: data.format,
+        width: data.metadata_after.width,
+        height: data.metadata_after.height,
+        gps: null, capture_time: null, device: null, software: null,
+        dataUrl: data.cleaned_data_url
+      });
+      renderGallery();
+      renderExifReport({ ...data.metadata_after, sourceType: 'upload', name: lastRealPhotoFile.name, cleaned_data_url: data.cleaned_data_url });
+      logEvent(`Stripped ${data.removed_sensitive_count} sensitive EXIF fields cleanly.`);
+    } catch (err) {
+      alert(err.message);
+    }
+  }
+
+  /* EMERGENCY SOS 1930 */
+  function openSosConfirm() { document.getElementById('sosConfirmModal').classList.add('open'); }
+  function closeSosConfirm() { document.getElementById('sosConfirmModal').classList.remove('open'); }
+  function confirmDial1930() {
+    closeSosConfirm();
+    document.getElementById('sosDialFeedback').innerHTML = `<div class="alert-box alert-safe"><strong>Confirmed:</strong> Launching dialer for <strong>1930</strong> (India National Cyber Fraud Helpline).</div>`;
+    logEvent('User confirmed emergency SOS call to 1930.');
+    window.location.href = 'tel:1930';
+  }
+  function speakSosGuidance() {
+    speak(I18N[currentLang].sosAudioText, true);
+    logEvent(`Spoke voice-guided SOS instructions (${currentLang}).`);
+  }
+
+  /* DIALER & CALL SCREENING */
+  function tapKey(ch) { document.getElementById('dialpadInput').value += ch; }
+  function backspaceKey() { const i = document.getElementById('dialpadInput'); i.value = i.value.slice(0, -1); }
+
+  function traiSeriesHint(raw) {
+    const d = raw.replace(/\D/g, '');
+    const n = (d.length === 12 && d.startsWith('91')) ? d.slice(2) : (d.length === 11 && d.startsWith('0')) ? d.slice(1) : d;
+    if (n.length === 10 && n.startsWith('1600')) return { title: 'TRAI 1600 Service Series', desc: 'Regulated banking, financial, or government service series. Still never share OTP or PIN.' };
+    if (n.length === 10 && n.startsWith('140')) return { title: 'TRAI 140 Telemarketer Series', desc: 'Promotional telemarketing call series.' };
+    return null;
+  }
+
+  async function lookupNumberHtml(num) {
+    const res = await fetch(`${API_BASE}/reputation/${encodeURIComponent(num)}`);
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || 'Invalid phone number.');
+    const trai = traiSeriesHint(num);
+    if (data.status === 'spam') return { tone: 'danger', pill: 'Possible Spam Caller', desc: 'Flagged by configured caller source.', html: `<div class="alert-box alert-danger"><strong>Possible Spam Caller</strong><br/>${esc(data.category || 'Unwanted calls')} (${esc(data.source)})</div>` };
+    if (data.status === 'verified_business') return { tone: 'safe', pill: 'Verified Business', desc: data.businessName || 'Verified Caller', html: `<div class="alert-box alert-safe"><strong>Verified: ${esc(data.businessName || 'Business')}</strong> (${esc(data.source)})</div>` };
+    if (trai) return { tone: 'warn', pill: trai.title, desc: 'Official TRAI numbering series.', html: `<div class="alert-box alert-warn"><strong>${esc(trai.title)}</strong><br/>${esc(trai.desc)}</div>` };
+    return { tone: 'warn', pill: 'Unknown Caller', desc: 'No verified caller identity or report count found (never fabricated).', html: `<div class="alert-box alert-warn"><strong>Unknown Caller</strong><br/>Not auto-blocked. Never share OTP, PIN, or banking details.</div>` };
+  }
+
+  async function triggerIncomingCall(number) {
+    const num = (number || '').trim();
+    if (!num) return;
+    lastCallerNumber = num;
+    document.getElementById('dialpadInput').value = num;
+    openApp('phone');
+    document.getElementById('callNumberTitle').textContent = num;
+    document.getElementById('callStatusPill').textContent = 'Screening...';
+    document.getElementById('callActionsRow').style.display = 'flex';
+    try {
+      const r = await lookupNumberHtml(num);
+      document.getElementById('callStatusPill').textContent = r.pill;
+      document.getElementById('callStatusDesc').textContent = r.desc;
+      document.getElementById('callResultBox').innerHTML = r.html;
+      showPushBanner('BAIT Call Screen', r.pill, num, r.desc, r.tone, 'phone', null);
+    } catch (err) {
+      document.getElementById('callResultBox').innerHTML = `<div class="alert-box alert-warn">${esc(err.message)}</div>`;
+    }
+  }
+
+  async function checkBaitCallerUI() {
+    const num = document.getElementById('baitPhoneInput').value.trim();
+    const out = document.getElementById('baitCallerResult');
+    if (!num) { out.innerHTML = `<div class="alert-box alert-warn">Enter a phone number.</div>`; return; }
+    try { out.innerHTML = (await lookupNumberHtml(num)).html; }
+    catch (err) { out.innerHTML = `<div class="alert-box alert-warn">${esc(err.message)}</div>`; }
+  }
+
+  function dismissCall() {
+    document.getElementById('callStatusPill').textContent = 'Call Ended';
+    document.getElementById('callActionsRow').style.display = 'none';
+  }
+  function askBaitAboutCall() {
+    aiContextText = `Incoming call from ${lastCallerNumber}`;
+    askAiWithText();
+  }
+
+  /* BAIT APP MESSAGE CHECKER & AI */
+  function scheduleBaitAutoScan() {
+    if (!document.getElementById('autoScanToggle').checked) return;
+    clearTimeout(baitAutoTimer);
+    const txt = document.getElementById('baitSmsInput').value.trim();
+    if (txt.length < 12) return;
+    baitAutoTimer = setTimeout(() => analyzeBaitInputUI(true), 500);
+  }
+
+  async function analyzeBaitInputUI(isAuto) {
+    const text = document.getElementById('baitSmsInput').value.trim();
+    const out = document.getElementById('baitSmsResult');
+    if (!text) { if (!isAuto) out.innerHTML = `<div class="alert-box alert-warn">Please paste a message to check.</div>`; return; }
+    aiContextText = text;
+    try {
+      const data = await analyzeTextBackend(text);
+      out.innerHTML = renderAnalysisCardHtml(data, 'BAIT Scan');
+      updateBaitRecentCard('Manual Check', data);
+    } catch (err) {
+      out.innerHTML = `<div class="alert-box alert-warn">${esc(err.message)}</div>`;
+    }
+  }
+
+  function updateBaitRecentCard(sender, data) {
+    const cls = data.risk_level === 'high' ? 'alert-danger' : data.risk_level === 'suspicious' ? 'alert-warn' : 'alert-safe';
+    document.getElementById('baitRecentSender').textContent = `${sender} — ${data.risk_category} (${data.risk_score}/100)`;
+    const el = document.getElementById('baitRecentBody');
+    el.className = `alert-box ${cls}`;
+    el.textContent = data.simple_explanation || data.explanation;
+  }
+
+  function updateAiQuickButtons() {
+    const l = document.getElementById('aiLangSelect')?.value || currentLang;
+    const otpBtn = document.getElementById('quickOtpBtn');
+    const emgBtn = document.getElementById('quickEmergBtn');
+    if (!otpBtn || !emgBtn) return;
+    if (l === 'kn') { otpBtn.textContent = 'OTP ಮೋಸ ಎಂದರೇನು?'; emgBtn.textContent = 'ಹಣ ಕಡಿತವಾದರೆ?'; }
+    else if (l === 'hi') { otpBtn.textContent = 'OTP घोटाला क्या है?'; emgBtn.textContent = 'पैसे कट गए तो?'; }
+    else { otpBtn.textContent = 'OTP Scam?'; emgBtn.textContent = 'Lost Money?'; }
+  }
+
+  function askQuickQuestion(kind) {
+    const l = document.getElementById('aiLangSelect')?.value || currentLang;
+    const map = {
+      otp: { en: 'What is an OTP scam?', kn: 'ಒಟಿಪಿ ಮೋಸ ಎಂದರೇನು?', hi: 'ओटीपी घोटाला क्या है?' },
+      emergency: { en: 'I lost money in fraud. What should I do?', kn: 'ನನ್ನ ಹಣ ಕಡಿತವಾಗಿದೆ. ಸಹಾಯ ಮಾಡಿ.', hi: 'मेरे पैसे कट गए हैं, मदद करें।' }
+    };
+    const q = (map[kind] && (map[kind][l] || map[kind].en)) || 'What is an OTP scam?';
+    askBaitAI(q, l);
+  }
+
+  async function askBaitAI(q, overrideLang = null) {
+    const log = document.getElementById('baitChatLog');
+    const aiLang = overrideLang || document.getElementById('aiLangSelect')?.value || currentLang;
+    log.innerHTML += `<div class="chat-bubble chat-user">${esc(q)}</div>`;
+    const tid = 'ai-' + Date.now();
+    log.innerHTML += `<div id="${tid}" class="chat-bubble chat-ai">...</div>`;
+    try {
+      const res = await fetch(`${API_BASE}/assistant`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question: q, language: LANG_BCP47[aiLang] || aiLang, context_message: aiContextText || null })
+      });
+      if (!res.ok) throw new Error('offline');
+      const data = await res.json();
+      const reply = data.answer || I18N[aiLang]?.aiGreeting || 'Never share your password, PIN, or OTP with anyone.';
+      const spokenText = data.spoken_response || reply;
+      if (data.provider) document.getElementById('aiProviderBadge').textContent = data.provider;
+      const bubbleEl = document.getElementById(tid);
+      bubbleEl.innerHTML = `<div>${esc(reply)}</div><button class="btn btn-outline btn-sm" style="margin-top:7px;" onclick="speak(${JSON.stringify(spokenText)}, true, ${JSON.stringify(aiLang)})">${aiLang === 'kn' ? 'ಕೇಳಿ' : (aiLang === 'hi' ? 'सुनें' : 'Listen')}</button>`;
+      speak(spokenText, true, aiLang);
+      logEvent(`AI (${data.provider || 'assistant'}, ${aiLang}) answered.`);
+    } catch (e) {
+      const fb = aiLang === 'kn'
+        ? 'ನಿಮ್ಮ OTP, UPI PIN, CVV ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್ ಅನ್ನು ಯಾರೊಂದಿಗೂ ಹಂಚಿಕೊಳ್ಳಬೇಡಿ. ವಂಚನೆ ಆದರೆ ತಕ್ಷಣ 1930ಕ್ಕೆ ಕರೆ ಮಾಡಿ.'
+        : aiLang === 'hi'
+          ? 'अपना OTP, UPI PIN, CVV या पासवर्ड कभी किसी को न बताएं। धोखाधड़ी होने पर तुरंत 1930 पर कॉल करें।'
+          : 'Never share your OTP, UPI PIN, CVV, or password with anyone. Call 1930 immediately if fraud happens.';
+      const bubbleEl = document.getElementById(tid);
+      bubbleEl.innerHTML = `<div>${esc(fb)}</div><button class="btn btn-outline btn-sm" style="margin-top:7px;" onclick="speak(${JSON.stringify(fb)}, true, ${JSON.stringify(aiLang)})">${aiLang === 'kn' ? 'ಕೇಳಿ' : (aiLang === 'hi' ? 'सुनें' : 'Listen')}</button>`;
+      speak(fb, true, aiLang);
+    }
+  }
+
+  function sendBaitChat() {
+    const inp = document.getElementById('baitChatInput');
+    const q = inp.value.trim();
+    if (!q) return;
+    inp.value = '';
+    askBaitAI(q);
+  }
+
+  function stopVoicePlayback() {
+    if (window._baitAudio) {
+      try { window._baitAudio.pause(); window._baitAudio.currentTime = 0; } catch (_) {}
+    }
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  }
+
+  function startVoiceInput() {
+    stopVoicePlayback();
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const aiLang = document.getElementById('aiLangSelect')?.value || currentLang;
+    if (!SR) {
+      const msg = aiLang === 'kn' ? 'ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಮೈಕ್ ಬೆಂಬಲವಿಲ್ಲ. ಕೆಳಗೆ ಟೈಪ್ ಮಾಡಿ.' : (aiLang === 'hi' ? 'इस ब्राउज़र में माइक उपलब्ध नहीं है। नीचे टाइप करें।' : 'Browser voice mic is unavailable here. Type your question below.');
+      document.getElementById('baitChatLog').innerHTML += `<div class="chat-bubble chat-ai">${esc(msg)}</div>`;
+      speak(msg, true, aiLang);
+      return;
+    }
+    const rec = new SR();
+    rec.lang = LANG_BCP47[aiLang] || 'en-IN';
+    rec.interimResults = false;
+    document.getElementById('fabLabel').textContent = aiLang === 'kn' ? 'ಕೇಳುತ್ತಿದ್ದೇನೆ...' : (aiLang === 'hi' ? 'सुन रहा हूं...' : 'Listening...');
+    rec.onresult = (ev) => {
+      document.getElementById('fabLabel').textContent = I18N[currentLang].talkLabel;
+      const spoken = ev.results?.[0]?.[0]?.transcript;
+      if (spoken) askBaitAI(spoken, aiLang);
+    };
+    rec.onerror = (ev) => {
+      document.getElementById('fabLabel').textContent = I18N[currentLang].talkLabel;
+      const errMsg = aiLang === 'kn' ? `ಮೈಕ್ ದೋಷ (${ev.error}). ದಯವಿಟ್ಟು ಕೆಳಗಿನ ಬಟನ್ ಒತ್ತಿ ಅಥವಾ ಟೈಪ್ ಮಾಡಿ.` : (aiLang === 'hi' ? `माइक त्रुटि (${ev.error})। कृपया नीचे टाइप करें या बटन दबाएं।` : `Microphone notice (${ev.error}). Allow mic permission or tap a quick question.`);
+      document.getElementById('baitChatLog').innerHTML += `<div class="chat-bubble chat-ai">${esc(errMsg)}</div>`;
+    };
+    rec.onend = () => { document.getElementById('fabLabel').textContent = I18N[currentLang].talkLabel; };
+    try { rec.start(); } catch (_) { document.getElementById('fabLabel').textContent = I18N[currentLang].talkLabel; }
+  }
+
+  /* VOICE-ACTIVATED PHONE CONTROL FOR NON-LITERATE USERS (EN / KN / HI) */
+  function startPhoneVoiceControl() {
+    stopVoicePlayback();
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      const msg = currentLang === 'kn'
+        ? 'ಧ್ವನಿ ಮೈಕ್ ಲಭ್ಯವಿಲ್ಲ. ಎಡಭಾಗದ ಡೆಮೊ ಬಟನ್‌ಗಳನ್ನು ಬಳಸಿ.'
+        : currentLang === 'hi'
+          ? 'वॉइस माइक उपलब्ध नहीं है। बाईं ओर के डेमो बटन उपयोग करें।'
+          : 'Voice mic unavailable in this browser. Use the Voice Command buttons on the left.';
+      showPushBanner('Voice Control', 'Audio', msg, '', 'warn', 'home', null);
+      speak(msg, true, currentLang);
+      return;
+    }
+    const rec = new SR();
+    rec.lang = LANG_BCP47[currentLang] || 'en-IN';
+    const lbl = document.getElementById('voiceCtrlLabel');
+    if (lbl) lbl.textContent = currentLang === 'kn' ? 'ಕೇಳುತ್ತಿದ್ದೇನೆ...' : (currentLang === 'hi' ? 'सुन रहा हूं...' : 'Listening... Speak now');
+    rec.onresult = (ev) => {
+      if (lbl) lbl.textContent = I18N[currentLang].homeSearchHint;
+      const spoken = ev.results?.[0]?.[0]?.transcript;
+      if (spoken) executeVoiceCommand(spoken);
+    };
+    rec.onerror = (ev) => {
+      if (lbl) lbl.textContent = I18N[currentLang].homeSearchHint;
+      showPushBanner('Voice Control', 'Mic', `Mic: ${ev.error}`, 'Allow microphone access or use left panel voice buttons', 'warn', 'home', null);
+    };
+    rec.onend = () => { if (lbl) lbl.textContent = I18N[currentLang].homeSearchHint; };
+    try { rec.start(); } catch (_) {}
+  }
+
+  function executeVoiceCommand(rawText) {
+    const cmd = String(rawText || '').trim();
+    logEvent(`Voice Command: "${cmd}"`);
+
+    const replyVoice = (enMsg, knMsg, hiMsg) => {
+      const txt = currentLang === 'kn' ? knMsg : currentLang === 'hi' ? hiMsg : enMsg;
+      showPushBanner('Voice Assistant', 'Hands-Free', cmd, txt, 'safe', 'home', null);
+      speak(txt, true, currentLang);
+    };
+
+    if (/(kannada|ಕನ್ನಡ|कन्नड़)/i.test(cmd)) {
+      document.getElementById('langSelect').value = 'kn';
+      changeLanguage('kn');
+      replyVoice('Switched to Kannada', 'ಕನ್ನಡ ಭಾಷೆಗೆ ಬದಲಾಯಿಸಲಾಗಿದೆ', 'कन्नड़ भाषा चुनी गई');
+      return;
+    }
+    if (/(hindi|हिन्दी|हिंदी|ಹಿಂದಿ)/i.test(cmd)) {
+      document.getElementById('langSelect').value = 'hi';
+      changeLanguage('hi');
+      replyVoice('Switched to Hindi', 'ಹಿಂದಿ ಭಾಷೆಗೆ ಬದಲಾಯಿಸಲಾಗಿದೆ', 'हिंदी भाषा चुनी गई');
+      return;
+    }
+    if (/(english|ಇಂಗ್ಲಿಷ್|अंग्रेजी)/i.test(cmd)) {
+      document.getElementById('langSelect').value = 'en';
+      changeLanguage('en');
+      replyVoice('Switched to English', 'ಇಂಗ್ಲಿಷ್‌ಗೆ ಬದಲಾಯಿಸಲಾಗಿದೆ', 'अंग्रेजी भाषा चुनी गई');
+      return;
+    }
+    if (/(sos|1930|emergency|help|fraud|ಸಹಾಯ|ತುರ್ತು|ಮೋಸ|मदद|आपात|धोखा|बचाओ)/i.test(cmd)) {
+      openApp('sos');
+      speakSosGuidance();
+      return;
+    }
+    if (/(whatsapp|ವಾಟ್ಸಾಪ್|व्हाट्सएप|वाट्सएप)/i.test(cmd)) {
+      openApp('whatsapp');
+      replyVoice('Opened WhatsApp Scam Shield.', 'ವಾಟ್ಸಾಪ್ ಸುರಕ್ಷತೆ ತೆರೆಯಲಾಗಿದೆ.', 'व्हाट्सएप सुरक्षा खोली गई है।');
+      return;
+    }
+    if (/(read|latest|ಓದು|ಕೇಳು|पढ़ो|सुनाओ)/i.test(cmd) || /(message|sms|ಸಂದೇಶ|ಮೆಸೇಜ್|संदेश|मैसेज)/i.test(cmd)) {
+      openApp('messages');
+      const newest = smsInbox[0];
+      if (newest) {
+        openSmsThread(newest.id);
+        const verdict = newest.analysis ? `${newest.analysis.risk_category}. ${newest.analysis.simple_explanation || ''}` : newest.text;
+        speak(verdict, true, currentLang);
+      } else {
+        replyVoice('Opened Messages.', 'ಸಂದೇಶಗಳನ್ನು ತೆರೆಯಲಾಗಿದೆ.', 'संदेश खोले गए हैं।');
+      }
+      return;
+    }
+    if (/(learn|video|youtube|ಕಲಿಕೆ|ವಿಡಿಯೋ|सीखो|वीडियो)/i.test(cmd)) {
+      openApp('bait', 'learn');
+      switchLearnTab('visual');
+      replyVoice('Opened visual and video learning.', 'ದೃಶ್ಯ ಮತ್ತು ವೀಡಿಯೊ ಕಲಿಕೆ ತೆರೆಯಲಾಗಿದೆ.', 'विज़ुअल और वीडियो शिक्षण खोला गया है।');
+      return;
+    }
+    if (/(photo|gallery|metadata|ಚಿತ್ರ|ಫೋಟೋ|फोटो|गैलरी)/i.test(cmd)) {
+      openApp('exif');
+      replyVoice('Opened Photo Metadata Analyzer.', 'ಫೋಟೋ ಮೆಟಾಡೇಟಾ ಪರಿಶೀಲಕ ತೆರೆಯಲಾಗಿದೆ.', 'फोटो मेटाडेटा जांच खोली गई है।');
+      return;
+    }
+    if (/(camera|privacy|setting|ಕ್ಯಾಮೆರಾ|ಸೆಟ್ಟಿಂಗ್|कैमरा|सेटिंग)/i.test(cmd)) {
+      openApp('settings');
+      const bgCount = cameraApps.filter(a => a.mode === 'background' && a.permission === 'allow').length;
+      replyVoice(
+        bgCount ? `Warning: ${bgCount} apps have background camera access.` : 'Camera privacy is safe.',
+        bgCount ? `ಎಚ್ಚರಿಕೆ: ${bgCount} ಆ್ಯಪ್‌ಗಳು ಹಿನ್ನೆಲೆಯಲ್ಲಿ ಕ್ಯಾಮೆರಾ ಬಳಸುತ್ತಿವೆ.` : 'ಕ್ಯಾಮೆರಾ ಗೌಪ್ಯತೆ ಸುರಕ್ಷಿತವಾಗಿದೆ.',
+        bgCount ? `चेतावनी: ${bgCount} ऐप्स बैकग्राउंड में कैमरा उपयोग कर रहे हैं।` : 'कैमरा गोपनीयता सुरक्षित है।'
+      );
+      return;
+    }
+    if (/(phone|call|ಕರೆ|ಫೋನ್|फ़ोन|कॉल)/i.test(cmd)) {
+      openApp('phone');
+      replyVoice('Opened Phone dialer.', 'ಫೋನ್ ಡಯಲರ್ ತೆರೆಯಲಾಗಿದೆ.', 'फ़ोन डायलर खोला गया है।');
+      return;
+    }
+    if (/(home|back|ಹೋಮ್|ಮನೆ|होम|वापस)/i.test(cmd)) {
+      openApp('home');
+      replyVoice('Returned to phone home screen.', 'ಫೋನ್ ಹೋಮ್ ಪರದೆಗೆ ಹಿಂತಿರುಗಲಾಗಿದೆ.', 'फोन होम स्क्रीन पर वापस आ गए हैं।');
+      return;
+    }
+
+    // Any natural spoken question goes directly to BAIT Free All-Language AI Voice Assistant
+    openApp('bait', 'voice');
+    askBaitAI(cmd, document.getElementById('aiLangSelect')?.value || currentLang);
+  }
+
+  /* UPGRADED LEARNING CENTER */
+  const CLEAN_SIM_CASES = [
+    {
+      title: 'Electricity Bill Disconnection Scam',
+      msg: 'Dear Consumer, your electricity power will be disconnected tonight at 9:30 PM because last month bill was not updated. Call officer +91 91234-55678 and install SupportQuick APK immediately.',
+      clues: ['Night-time threat / urgency', 'Personal mobile number', 'APK app install request']
+    },
+    {
+      title: 'Fake OLX / Marketplace UPI Buyer',
+      msg: 'I have paid Rs 8,500! Scan this QR code and enter your UPI PIN to receive the money in your bank account right now.',
+      clues: ['Enter PIN to receive money', 'QR code scan to credit', 'Rushing you now']
+    }
+  ];
+  let cleanSimIdx = 0;
+
+  function switchLearnTab(tab) {
+    ['scenes', 'sim', 'visual', 'videos'].forEach(t => {
+      document.getElementById('ltab-' + t).classList.toggle('active', t === tab);
+      document.getElementById('learn-panel-' + t).style.display = t === tab ? 'block' : 'none';
+    });
+    if (tab === 'sim') renderCleanSim();
+  }
+
+  function renderCleanSim() {
+    const c = CLEAN_SIM_CASES[cleanSimIdx % CLEAN_SIM_CASES.length];
+    selectedSimClues.clear();
+    document.getElementById('cleanSimTitle').textContent = c.title;
+    document.getElementById('cleanSimMsg').textContent = c.msg;
+    document.getElementById('cleanSimResult').innerHTML = '';
+    document.getElementById('cleanSimClues').innerHTML = c.clues.map((cl, idx) =>
+      `<button class="clue-chip" id="clue-${idx}" onclick="toggleSimClue(${idx})">${esc(cl)}</button>`
+    ).join('');
+  }
+
+  function toggleSimClue(idx) {
+    const el = document.getElementById('clue-' + idx);
+    if (selectedSimClues.has(idx)) { selectedSimClues.delete(idx); el.classList.remove('selected'); }
+    else { selectedSimClues.add(idx); el.classList.add('selected'); }
+  }
+
+  function evaluateCleanSim(action) {
+    const box = document.getElementById('cleanSimResult');
+    if (action === 'tap') {
+      box.innerHTML = `<div class="alert-box alert-danger"><strong>Trap Triggered!</strong> In a real scam, tapping that link, installing an APK, or entering your UPI PIN steals your funds. Always pause and verify.</div>`;
+    } else {
+      const count = selectedSimClues.size;
+      box.innerHTML = `<div class="alert-box alert-safe"><strong>Well Done!</strong> You paused safely and spotted ${count} red flag(s). Official providers never demand APKs or your UPI PIN to receive money.</div><button class="btn" onclick="cleanSimIdx++; renderCleanSim();">Next Simulation</button>`;
+    }
+  }
+
+  function renderVisualImages() {
+    const labels = {
+      en: {
+        badge: 'Visual Scam Anatomy', listen: 'Listen',
+        smsTitle: 'Anatomy of a Fake Bank KYC SMS',
+        s1: '1. Fake Sender: AX-SBIKYC (Not official bank)',
+        s2: 'URGENT! Account blocked in 2 hrs! (2. Panic trap)',
+        s3: 'http://sbi.verify-now.xyz (3. Fake domain .xyz)',
+        s4: 'Safe rule: Always read the domain right-to-left!',
+        smsAudio: 'Warning signs of a fake bank SMS: unknown sender ID, panic deadline threatening account block, and a fake website domain ending in dot x y z.',
+        upiTitle: 'Visual Rule: UPI PIN is Only to Send Money',
+        u1: 'RECEIVE MONEY', u2: '• No UPI PIN needed', u3: '• No QR scan needed', u4: '• Credits automatically',
+        c1: 'COLLECT SCAM', c2: '• Asks for UPI PIN', c3: '• Claims prize/refund', c4: '• Debits YOUR account',
+        upiAudio: 'To receive money on UPI, you never need to enter your UPI PIN or scan a QR code. Entering your PIN sends money out of your account.'
+      },
+      kn: {
+        badge: 'ದೃಶ್ಯ ವಂಚನೆ ಮಾರ್ಗದರ್ಶಿ', listen: 'ಕೇಳಿ',
+        smsTitle: 'ನಕಲಿ ಬ್ಯಾಂಕ್ KYC SMS ಗುರುತಿಸುವುದು ಹೇಗೆ',
+        s1: '1. ನಕಲಿ ಕಳುಹಿಸಿದವರು: AX-SBIKYC (ಬ್ಯಾಂಕ್ ಅಲ್ಲ)',
+        s2: 'ತುರ್ತು! 2 ಗಂಟೆಯಲ್ಲಿ ಖಾತೆ ಬ್ಲಾಕ್! (2. ಭಯ ಹುಟ್ಟಿಸುವ ತಂತ್ರ)',
+        s3: 'http://sbi.verify-now.xyz (3. ನಕಲಿ ಡೊಮೇನ್ .xyz)',
+        s4: 'ಸುರಕ್ಷಿತ ನಿಯಮ: ಅಧಿಕೃತ ಬ್ಯಾಂಕ್ ಆ್ಯಪ್ ಮಾತ್ರ ಬಳಸಿ!',
+        smsAudio: 'ನಕಲಿ ಬ್ಯಾಂಕ್ SMS ಚಿಹ್ನೆಗಳು: ಭಯ ಹುಟ್ಟಿಸುವ ತುರ್ತು ಗಡುವು ಮತ್ತು ಅನುಮಾನಾಸ್ಪದ .xyz ಲಿಂಕ್.',
+        upiTitle: 'ನಿಯಮ: ಹಣ ಪಡೆಯಲು UPI PIN ಅಗತ್ಯವಿಲ್ಲ',
+        u1: 'ಹಣ ಪಡೆಯುವುದು', u2: '• UPI PIN ಬೇಕಿಲ್ಲ', u3: '• QR ಸ್ಕ್ಯಾನ್ ಬೇಕಿಲ್ಲ', u4: '• ತಾನಾಗಿಯೇ ಬರುತ್ತದೆ',
+        c1: 'ಕಲೆಕ್ಟ್ ವಂಚನೆ', c2: '• UPI PIN ಕೇಳುತ್ತಾರೆ', c3: '• ಬಹುಮಾನ/ರೀಫಂಡ್ ನೆಪ', c4: '• ನಿಮ್ಮ ಖಾತೆಯಿಂದ ಹಣ ಕಟ್',
+        upiAudio: 'UPI ಮೂಲಕ ಹಣ ಪಡೆಯಲು ನೀವು ಎಂದಿಗೂ UPI PIN ಹಾಕುವ ಅಥವಾ QR ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡುವ ಅಗತ್ಯವಿಲ್ಲ.'
+      },
+      hi: {
+        badge: 'विज़ुअल घोटाला पहचान', listen: 'सुनें',
+        smsTitle: 'नकली बैंक KYC SMS की पहचान',
+        s1: '1. नकली भेजने वाला: AX-SBIKYC (असली बैंक नहीं)',
+        s2: 'तुरंत! 2 घंटे में खाता बंद! (2. डर का जाल)',
+        s3: 'http://sbi.verify-now.xyz (3. नकली डोमेन .xyz)',
+        s4: 'सुरक्षा नियम: हमेशा बैंक का आधिकारिक ऐप ही खोलें!',
+        smsAudio: 'नकली बैंक SMS के संकेत: खाते को तुरंत बंद करने की धमकी और नकली वेबसाइट लिंक।',
+        upiTitle: 'नियम: पैसे पाने के लिए UPI PIN नहीं लगता',
+        u1: 'पैसे पाना (SAFE)', u2: '• UPI PIN नहीं लगता', u3: '• QR स्कैन नहीं करना', u4: '• सीधे खाते में आते हैं',
+        c1: 'कलेक्ट फ्रॉड (SCAM)', c2: '• UPI PIN मांगता है', c3: '• इनाम/रिफंड का झांसा', c4: '• आपके पैसे कटते हैं',
+        upiAudio: 'UPI से पैसे पाने के लिए कभी भी UPI PIN डालने या QR कोड स्कैन करने की ज़रूरत नहीं होती।'
+      }
+    };
+    const t = labels[currentLang] || labels.en;
+    document.getElementById('visualImagesContainer').innerHTML = `
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div class="pill" style="margin-bottom:0;">${esc(t.badge)}</div>
+          <button class="btn btn-outline btn-sm" onclick="speak('${esc(t.smsAudio)}', true)">${esc(t.listen)}</button>
+        </div>
+        <div class="card-title" style="font-size:15px; margin-top:8px;">${esc(t.smsTitle)}</div>
+        <svg viewBox="0 0 320 138" style="width:100%; border-radius:14px; border:1px solid var(--border); margin:8px 0 0; background:#F8FAFC;">
+          <rect x="10" y="10" width="300" height="118" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+          <text x="20" y="29" font-size="10.5" font-weight="700" fill="#991B1B">${esc(t.s1)}</text>
+          <rect x="20" y="38" width="280" height="24" rx="6" fill="#FEF2F2" stroke="#FECACA"/>
+          <text x="26" y="54" font-size="10" fill="#991B1B">${esc(t.s2)}</text>
+          <rect x="20" y="68" width="280" height="24" rx="6" fill="#FFFBEB" stroke="#FDE68A"/>
+          <text x="26" y="84" font-size="10" fill="#92400E">${esc(t.s3)}</text>
+          <text x="20" y="114" font-size="10.5" font-weight="700" fill="#166534">${esc(t.s4)}</text>
+        </svg>
+      </div>
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div class="card-title" style="font-size:15px; margin-bottom:0;">${esc(t.upiTitle)}</div>
+          <button class="btn btn-outline btn-sm" onclick="speak('${esc(t.upiAudio)}', true)">${esc(t.listen)}</button>
+        </div>
+        <svg viewBox="0 0 320 122" style="width:100%; border-radius:14px; border:1px solid var(--border); margin:8px 0 0; background:#F8FAFC;">
+          <rect x="10" y="10" width="142" height="102" rx="12" fill="#F0FDF4" stroke="#BBF7D0"/>
+          <text x="20" y="32" font-size="10.5" font-weight="800" fill="#166534">${esc(t.u1)}</text>
+          <text x="20" y="52" font-size="10" fill="#166534">${esc(t.u2)}</text>
+          <text x="20" y="70" font-size="10" fill="#166534">${esc(t.u3)}</text>
+          <text x="20" y="88" font-size="10" fill="#166534">${esc(t.u4)}</text>
+          <rect x="168" y="10" width="142" height="102" rx="12" fill="#FEF2F2" stroke="#FECACA"/>
+          <text x="178" y="32" font-size="10.5" font-weight="800" fill="#991B1B">${esc(t.c1)}</text>
+          <text x="178" y="52" font-size="10" fill="#991B1B">${esc(t.c2)}</text>
+          <text x="178" y="70" font-size="10" fill="#991B1B">${esc(t.c3)}</text>
+          <text x="178" y="88" font-size="10" fill="#991B1B">${esc(t.c4)}</text>
+        </svg>
+      </div>`;
+  }
+
+  function localizedVideoField(v, baseKey) {
+    if (currentLang === 'kn' && v[baseKey + '_kn']) return v[baseKey + '_kn'];
+    if (currentLang === 'hi' && v[baseKey + '_hi']) return v[baseKey + '_hi'];
+    return v[baseKey];
+  }
+
+  function renderVideoCard(v) {
+    const title = localizedVideoField(v, 'title');
+    const topic = localizedVideoField(v, 'topic');
+    const watchLbl = currentLang === 'kn' ? 'YouTube ನಲ್ಲಿ ವೀಡಿಯೊ ನೋಡಿ →' : (currentLang === 'hi' ? 'YouTube पर वीडियो देखें →' : 'Watch Video on YouTube →');
+    const listenLbl = currentLang === 'kn' ? 'ಕೇಳಿ' : (currentLang === 'hi' ? 'सुनें' : 'Listen');
+    return `
+      <div class="card" style="padding:12px;">
+        ${v.thumbnail ? `<img src="${esc(v.thumbnail)}" alt="${esc(title)}" style="width:100%; height:136px; object-fit:cover; border-radius:12px; border:1px solid var(--border); margin-bottom:8px;" />` : ''}
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div class="pill" style="margin-bottom:4px;">${esc(v.source)}</div>
+          <button class="btn btn-outline btn-sm" onclick="speak('${esc(title)}. ${esc(topic)}', true)">${listenLbl}</button>
+        </div>
+        <div class="card-title" style="font-size:14px; margin-top:4px;">${esc(title)}</div>
+        <div class="card-desc">${esc(topic)}</div>
+        <a class="btn btn-outline" href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">${watchLbl}</a>
+      </div>`;
+  }
+
+  function renderLearningViews() {
+    if (!learnData) return;
+    renderScenario();
+    renderVisualImages();
+    const vids = learnData.video_links || [];
+    document.getElementById('visualVideosContainer').innerHTML = vids.slice(0, 2).map(renderVideoCard).join('');
+    document.getElementById('youtubeLinksContainer').innerHTML = vids.map(renderVideoCard).join('');
+    document.getElementById('learnGuides').innerHTML = (learnData.lessons || []).map(l => `
+      <div class="card"><div class="pill">Guide</div><div class="card-title" style="font-size:14.5px;">${esc(l.title)}</div><div class="card-desc">${esc(l.description)}</div></div>`).join('');
+  }
+
+  async function loadLearningContent() {
+    try {
+      const res = await fetch(`${API_BASE}/mobile/learn`);
+      if (!res.ok) throw new Error('static');
+      learnData = await res.json();
+      renderLearningViews();
+    } catch (e) {
+      learnData = {
+        lessons: [
+          { title: 'Introduction to Phishing', description: 'Spot fake bank alerts, urgent deadlines, and look-alike domains before clicking.' },
+          { title: 'UPI Safety', description: 'Remember: UPI PIN is only required to send money, never to receive refunds or prizes.' },
+          { title: 'OTP & Banking Security', description: 'Real banks and government offices never ask for OTP, PIN, or CVV over phone or SMS.' }
+        ],
+        scenarios: [
+          { id: 1, channel: 'SMS', title: 'Urgent Bank KYC Block', body: 'Your bank KYC expires today. Click http://bank-kyc.xyz and verify OTP now.', question: 'What should you do?', options: [{ id: 'A', text: 'Click the link quickly' }, { id: 'B', text: 'Ignore link and check inside official bank app' }], correct: 'B', explanation: 'Never click KYC links in SMS. Open your official bank app directly.' },
+          { id: 2, channel: 'WhatsApp', title: 'UPI Refund QR Code', body: 'Scan this QR code and enter your UPI PIN to receive Rs 2,500 cashback.', question: 'Is entering a UPI PIN safe here?', options: [{ id: 'A', text: 'Yes, to get money' }, { id: 'B', text: 'No, PIN only sends money out' }], correct: 'B', explanation: 'Entering your UPI PIN debits your account; receiving money never needs a PIN.' }
+        ],
+        video_links: [
+          { id: 'E1ta9IVBG9A', title: 'Fake Electricity Bill SMS Scam Alert', title_kn: 'ನಕಲಿ ವಿದ್ಯುತ್ ಬಿಲ್ SMS ವಂಚನೆ ಎಚ್ಚರಿಕೆ', title_hi: 'फर्जी बिजली बिल SMS के जाल में न फंसें', topic: 'Official CyberDost I4C guide on stopping SMS payment threats.', topic_kn: 'ನಕಲಿ SMS ಬೆದರಿಕೆಗಳನ್ನು ತಡೆಯುವ CyberDost ಮಾರ್ಗದರ್ಶಿ.', topic_hi: 'फर्जी SMS धमकी से बचने का CyberDost वीडियो।', url: 'https://www.youtube.com/watch?v=E1ta9IVBG9A', thumbnail: 'https://i.ytimg.com/vi/E1ta9IVBG9A/hqdefault.jpg', source: 'CyberDost I4C' },
+          { id: 'gW8shhBxj80', title: 'Spot & Stop Impersonation and Digital Arrest Scams', title_kn: 'ನಕಲಿ ಅಧಿಕಾರಿ ಮತ್ತು ಡಿಜಿಟಲ್ ಅರೆಸ್ಟ್ ವಂಚನೆ ತಡೆಯಿರಿ', title_hi: 'नकली अधिकारी और डिजिटल अरेस्ट घोटालों को रोकें', topic: 'Delhi Police IFSO & CyberDost live session on fake police calls.', topic_kn: 'ನಕಲಿ ಪೊಲೀಸ್ ಕರೆಗಳ ಬಗ್ಗೆ CyberDost ಮಾರ್ಗದರ್ಶನ.', topic_hi: 'नकली पुलिस कॉल से बचने का CyberDost वीडियो।', url: 'https://www.youtube.com/watch?v=gW8shhBxj80', thumbnail: 'https://i.ytimg.com/vi/gW8shhBxj80/hqdefault.jpg', source: 'CyberDost I4C' },
+          { id: '3sjvZQIz4Xo', title: 'UPI Safety Shield — 4 Rules Before Making Any UPI Payment', title_kn: 'UPI ಸುರಕ್ಷತಾ ಕವಚ — 4 ನಿಯಮಗಳು', title_hi: 'UPI सेफ्टी शील्ड — 4 ज़रूरी नियम', topic: 'Official NPCI UPI Chalega safety video.', topic_kn: 'ಅಧಿಕೃತ NPCI UPI Chalega ಮಾರ್ಗದರ್ಶಿ.', topic_hi: 'आधिकारिक NPCI UPI सुरक्षा वीडियो।', url: 'https://www.youtube.com/watch?v=3sjvZQIz4Xo', thumbnail: 'https://i.ytimg.com/vi/3sjvZQIz4Xo/hqdefault.jpg', source: 'UPI Chalega (NPCI)' },
+          { id: 'ynUWsS79sfw', title: 'Golden Hour SOP: Report on 1930 & Freeze Fraud Funds', title_kn: 'ಗೋಲ್ಡನ್ ಅವರ್ SOP: 1930 ಮೂಲಕ ಹಣ ತಡೆಹಿಡಿಯಿರಿ', title_hi: 'गोल्डन आवर SOP: 1930 पर रिपोर्ट कर पैसे फ्रीज़ करें', topic: 'Step-by-step 1930 & cybercrime.gov.in complaint process.', topic_kn: '1930 ಮತ್ತು cybercrime.gov.in ದೂರು ಪ್ರಕ್ರಿಯೆ.', topic_hi: '1930 और cybercrime.gov.in शिकायत प्रक्रिया।', url: 'https://www.youtube.com/watch?v=ynUWsS79sfw', thumbnail: 'https://i.ytimg.com/vi/ynUWsS79sfw/hqdefault.jpg', source: 'DD News / CyberDost I4C' }
+        ]
+      };
+      renderLearningViews();
+    }
+  }
+
+  function renderScenario() {
+    const sims = learnData?.scenarios || [];
+    if (!sims.length) return;
+    const s = sims[currentSimIdx % sims.length];
+    document.getElementById('sceneChannelPill').textContent = `${String(s.channel || 'SMS').toUpperCase()} Scene`;
+    document.getElementById('simTitle').textContent = s.title;
+    document.getElementById('simBody').textContent = s.body;
+    document.getElementById('simQuestion').textContent = s.question;
+    document.getElementById('lessonFeedbackBox').innerHTML = '';
+    document.getElementById('simOptions').innerHTML = (s.options || []).map(opt =>
+      `<button class="btn btn-outline" onclick="lessonFeedback(${s.id}, '${esc(opt.id)}')">${esc(opt.id)}. ${esc(opt.text)}</button>`
+    ).join('');
+  }
+
+  async function lessonFeedback(simId, optionId) {
+    const box = document.getElementById('lessonFeedbackBox');
+    try {
+      const res = await fetch(`${API_BASE}/mobile/learn/check`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ simulation_id: simId, option_id: optionId })
+      });
+      if (!res.ok) throw new Error('static');
+      const data = await res.json();
+      if (data.correct) sceneScore += 10;
+      document.getElementById('sceneScoreBadge').textContent = `Score: ${sceneScore}`;
+      box.innerHTML = data.correct
+        ? `<div class="alert-box alert-safe"><strong>Correct!</strong> ${esc(data.explanation)}</div><button class="btn" onclick="currentSimIdx++; renderScenario();">Next Scene</button>`
+        : `<div class="alert-box alert-danger"><strong>Careful!</strong> ${esc(data.explanation)}</div><button class="btn" onclick="currentSimIdx++; renderScenario();">Next Scene</button>`;
+    } catch (e) {
+      const s = (learnData?.scenarios || []).find(x => x.id === simId);
+      const ok = s && s.correct && String(optionId).toUpperCase() === String(s.correct).toUpperCase();
+      if (ok) sceneScore += 10;
+      document.getElementById('sceneScoreBadge').textContent = `Score: ${sceneScore}`;
+      const exp = (s && s.explanation) || 'Never share OTP, PIN, or click suspicious SMS links.';
+      box.innerHTML = ok
+        ? `<div class="alert-box alert-safe"><strong>Correct!</strong> ${esc(exp)}</div><button class="btn" onclick="currentSimIdx++; renderScenario();">Next Scene</button>`
+        : `<div class="alert-box alert-danger"><strong>Careful!</strong> ${esc(exp)}</div><button class="btn" onclick="currentSimIdx++; renderScenario();">Next Scene</button>`;
+    }
+  }
+
+  async function speak(msg, force = false, overrideLang = null) {
+    if ((!force && !document.getElementById('ttsToggle').checked) || !msg) return;
+    stopVoicePlayback();
+    const l = (overrideLang || currentLang || 'en').split('-')[0].toLowerCase();
+
+    try {
+      const res = await fetch(`${API_BASE}/mobile/tts`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: String(msg).slice(0, 1400), language: l })
+      });
+      if (res.ok) {
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const audio = new Audio(url);
+        window._baitAudio = audio;
+        audio.onended = () => URL.revokeObjectURL(url);
+        await audio.play();
+        return;
+      }
+    } catch (_) {}
+
+    if (!('speechSynthesis' in window)) return;
+    const utter = new SpeechSynthesisUtterance(msg);
+    const bcp = LANG_BCP47[l] || 'en-IN';
+    utter.lang = bcp;
+    const voices = window.speechSynthesis.getVoices();
+    const match = voices.find(v => v.lang.toLowerCase().startsWith(l)) || voices.find(v => v.lang.toLowerCase() === bcp.toLowerCase());
+    if (match) utter.voice = match;
+    utter.rate = 0.94;
+    window.speechSynthesis.speak(utter);
+  }
+
+  (async function bootPhoneOS() {
+    const saved = localStorage.getItem('bait_lang') || 'en';
+    const sel = document.getElementById('langSelect');
+    if (sel.querySelector(`option[value="${saved}"]`)) sel.value = saved;
+    changeLanguage(sel.value);
+    syncSettingsUI();
+    renderGallery();
+    renderCameraMonitor();
+    await receiveVirtualMessage('sms', 'HDFCBK', 'HDFC Bank: Rs 320.00 spent at Metro Store via UPI on 27-12-26. Thank you for banking with us.', true);
+    await receiveVirtualMessage('sms', 'AX-SBIKYC', 'ALERT: Your SBI account KYC is suspended. Verify PAN & OTP at http://sbi-kyc-help.xyz within 1 hr.', true);
+    await receiveVirtualMessage('whatsapp', 'HR Task Group', 'Earn Rs 5,000 daily liking videos! Pay Rs 300 activation fee via http://task-reward-bonus.xyz', true);
+    await receiveVirtualMessage('whatsapp', 'Family Group', 'Good morning everyone! Remember never to share banking OTPs with unknown callers.', true);
+    await receiveVirtualMessage('whatsapp', 'Delivery Desk', 'Your parcel is held at customs. Pay Rs 49 fee at http://bit.ly/parcel-customs-pay', true);
+  })();
+</script>
+
+</body>
+</html>

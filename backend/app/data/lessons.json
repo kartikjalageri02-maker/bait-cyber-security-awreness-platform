@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "slug": "phishing-intro",
+    "title": "Introduction to Phishing",
+    "category": "bank",
+    "description": "What phishing is, why it works, and the three questions to ask before you click.",
+    "difficulty": "beginner",
+    "content": "### What You Need to Know\nPhishing is when a fraudster pretends to be someone you trust, such as a bank, a delivery company or a government office, to trick you into sharing secrets or sending money.\n\nIt works because it targets emotion rather than technology. Fear (\"your account will be blocked\"), greed (\"you have won a prize\") and urgency (\"act in 10 minutes\") push people to act before they think.\n\nPhishing arrives by SMS, email, WhatsApp, phone calls and fake websites. The channel changes; the pattern does not.\n\n### Important Warning Signs\n- Urgent deadlines or threats of blocking, arrest or penalties\n- Links that do not match the official website of the sender\n- Requests for OTP, PIN, CVV or passwords\n- Generic greetings such as \"Dear customer\"\n- Spelling errors, odd formatting or unknown sender numbers\n\n### Practical Safety Tips\n- Stop. Do not tap links or call numbers inside the message.\n- Open your bank app or type the official website yourself.\n- Ask: Who sent this? What do they want? What happens if I wait?\n- Report phishing to your bank and to cybercrime.gov.in or helpline 1930."
+  },
+  {
+    "id": 2,
+    "slug": "fraudulent-urls",
+    "title": "Identifying Fraudulent URLs",
+    "category": "phishing-site",
+    "description": "Read a web address from right to left to find the real owner of a site.",
+    "difficulty": "beginner",
+    "content": "### What You Need to Know\nThe real owner of a website is the registered domain, the part just before the first single slash and just after the last subdomain dot. In `login.secure.mybank.com.verify-now.xyz`, the real domain is `verify-now.xyz`, not `mybank.com`.\n\nFraudsters use look-alike spellings (`rnybank` for `mybank`), extra words (`mybank-secure`), unusual endings (`.xyz`, `.top`) and URL shorteners to hide the destination.\n\nA padlock icon only means the connection is encrypted. Scam sites can have one too, so it does not prove a site is genuine.\n\n### Important Warning Signs\n- Brand names placed in a subdomain or in the path\n- Hyphens, numbers or swapped letters in the name\n- IP addresses instead of names (`http://192.168.4.7/login`)\n- Shortened links (`bit.ly`, `tinyurl`) from unknown senders\n- An `@` symbol inside the address\n\n### Practical Safety Tips\n- Read the address right to left from the first single slash.\n- Type the official address or use a saved bookmark for banking.\n- Long-press a link to preview it before opening.\n- When unsure, search for the brand and use the official result."
+  },
+  {
+    "id": 3,
+    "slug": "upi-safety",
+    "title": "UPI Safety",
+    "category": "upi",
+    "description": "Why you never enter your PIN to receive money, and how collect-request scams work.",
+    "difficulty": "beginner",
+    "content": "### What You Need to Know\nWith UPI you enter your PIN only to send money. Receiving money never needs your PIN. Anyone who says otherwise is trying to take money from you.\n\nCommon tricks include fake \"refund\" collect requests, wrong-transfer calls (\"please return my money\"), QR codes that debit instead of credit, and screen-sharing apps that let a caller watch your PIN.\n\nTreat every unexpected collect request as a demand for money, however friendly the explanation is.\n\n### Important Warning Signs\n- Anyone asking you to enter your PIN to receive money\n- Collect requests from people you do not know\n- Callers asking you to install screen-sharing apps\n- Pressure to return an \"accidental\" transfer immediately\n- Payment screens that look slightly different from your app\n\n### Practical Safety Tips\n- Decline unknown collect requests and report them in your UPI app.\n- Never share your UPI PIN, even with the bank.\n- Verify the payee name before approving any payment.\n- Set transaction limits and enable app lock on your phone."
+  },
+  {
+    "id": 4,
+    "slug": "otp-banking",
+    "title": "OTP and Banking Security",
+    "category": "bank",
+    "description": "OTPs, PINs and CVVs are keys. Banks never ask you to read them out.",
+    "difficulty": "beginner",
+    "content": "### What You Need to Know\nA one-time password proves that you are the one authorising an action. If someone else has it, they can act as you. Banks, delivery firms and government offices will never ask for it.\n\nFraudsters trigger a real OTP (for a login or a payment) and then call or text you with a story so that you read it out. Always read what the OTP message says it is for.\n\nFake KYC, card-block and reward-points messages are the most common bank scams. Your bank will not do KYC through a link in an SMS.\n\n### Important Warning Signs\n- Any request for OTP, PIN, CVV or full card number\n- Messages that threaten to block your account or card\n- Callers who already know your name or last four digits and use that to seem genuine\n- Links to \"update KYC\" or \"claim reward points\"\n- Requests to install remote-access apps\n\n### Practical Safety Tips\n- Hang up and call the number printed on your card or on the official website.\n- Read every OTP message fully before acting.\n- Turn on transaction alerts and review them daily.\n- If money was lost, call 1930 within the first hour and inform your bank."
+  },
+  {
+    "id": 5,
+    "slug": "social-engineering",
+    "title": "Social Engineering",
+    "category": "impersonation",
+    "description": "How scammers manipulate trust, authority and urgency, and how to slow them down.",
+    "difficulty": "intermediate",
+    "content": "### What You Need to Know\nSocial engineering means manipulating people rather than hacking machines. The attacker researches you, builds trust or authority, and then makes a small request that leads to a larger one.\n\nTypical roles include a bank officer, a police or customs official, tech support, a relative in trouble, or a recruiter. Calls that claim \"digital arrest\" or parcel seizure are intimidation scripts; no agency arrests anyone over video calls.\n\nThe defence is a pause. Any real organisation will accept a call-back through its official number.\n\n### Important Warning Signs\n- Authority claims combined with threats\n- Instructions to keep the call secret or stay on the line\n- A request that suddenly moves to a different app\n- Emotional stories involving relatives in trouble\n- Pressure to pay or transfer to a \"safe account\"\n\n### Practical Safety Tips\n- Pause and tell a trusted person before acting.\n- Hang up and call back using a number you look up yourself.\n- Do not trust caller ID or profile photos.\n- No genuine authority asks for money to \"clear\" a case."
+  },
+  {
+    "id": 6,
+    "slug": "fake-jobs",
+    "title": "Fake Job Offers",
+    "category": "fake-job",
+    "description": "Real employers do not charge fees. Spot recruitment scams before you pay.",
+    "difficulty": "beginner",
+    "content": "### What You Need to Know\nFake job offers target people who are actively searching. They arrive by WhatsApp, Telegram or email with high pay for simple tasks such as liking videos or reviewing products.\n\nThe scam usually follows a pattern: small early payouts to build trust, then a request for a \"deposit\", \"training fee\" or \"tax\" to unlock larger earnings. The money is never returned.\n\nCheck that the company exists, that the recruiter uses an official email domain, and that nobody asks you to pay anything.\n\n### Important Warning Signs\n- Registration, training or kit fees\n- Very high pay for very easy work\n- Interviews only over chat apps\n- Free email addresses (gmail, yahoo) used as company email\n- Requests for ID documents or bank details before an offer letter\n\n### Practical Safety Tips\n- Search the company on its official website and careers page.\n- Never pay to get a job.\n- Contact the company through details you find yourself.\n- Share ID documents only after verifying the employer."
+  },
+  {
+    "id": 7,
+    "slug": "safe-browsing",
+    "title": "Safe Browsing",
+    "category": "investment",
+    "description": "Everyday habits for safer browsing, downloads, public Wi-Fi and investing online.",
+    "difficulty": "beginner",
+    "content": "### What You Need to Know\nMost online fraud succeeds because of small habits: reusing passwords, installing apps from forwarded links, or acting on a \"tip\" without checking it.\n\nUse unique passwords with a password manager, switch on two-factor authentication, and install apps only from official stores. Keep your phone and apps updated.\n\nInvestment scams promise guaranteed or very high returns, often through trading apps or tip groups. In regulated markets, nobody can guarantee returns.\n\n### Important Warning Signs\n- Guaranteed or unusually high returns\n- Apps installed from links or APK files\n- Pressure to deposit before an offer ends\n- Public Wi-Fi used for banking\n- Reused passwords across accounts\n\n### Practical Safety Tips\n- Use a password manager and two-factor authentication.\n- Install apps only from the official app store.\n- Check that investment advisers are registered with the regulator (SEBI in India).\n- Avoid banking on public Wi-Fi; use mobile data instead."
+  }
+]

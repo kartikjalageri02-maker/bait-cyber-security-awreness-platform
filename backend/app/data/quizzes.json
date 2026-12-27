@@ -1,0 +1,226 @@
+[
+  {
+    "id": 1,
+    "lesson_id": 1,
+    "category": "bank",
+    "difficulty": "beginner",
+    "question": "Which emotional triggers do phishing messages most commonly rely on to rush victims?",
+    "options": [
+      {"id": "A", "text": "Fear, urgency, or unexpected rewards"},
+      {"id": "B", "text": "Slow, optional surveys with no deadlines"},
+      {"id": "C", "text": "Requests to check your printed bank passbook"},
+      {"id": "D", "text": "Annual holiday greetings from your branch"}
+    ],
+    "correct_answer": "A",
+    "explanation": "Phishing messages create panic (account suspension), urgency (act within minutes), or greed (unexpected prizes) to stop you from verifying.",
+    "points": 10
+  },
+  {
+    "id": 2,
+    "lesson_id": 1,
+    "category": "bank",
+    "difficulty": "beginner",
+    "question": "What is the safest first step when you receive an SMS claiming your bank account will be blocked today?",
+    "options": [
+      {"id": "A", "text": "Tap the link in the SMS to check quickly"},
+      {"id": "B", "text": "Reply with your customer ID"},
+      {"id": "C", "text": "Open your bank's official app or call the number on the back of your card"},
+      {"id": "D", "text": "Call the mobile number that sent the SMS"}
+    ],
+    "correct_answer": "C",
+    "explanation": "Always verify account notices independently through the official app or trusted helpline rather than links or phone numbers inside the message.",
+    "points": 10
+  },
+  {
+    "id": 3,
+    "lesson_id": 2,
+    "category": "phishing-site",
+    "difficulty": "beginner",
+    "question": "In the URL `https://sbi.co.in.verify-login.top/kyc`, which domain actually owns the website?",
+    "options": [
+      {"id": "A", "text": "sbi.co.in"},
+      {"id": "B", "text": "verify-login.top"},
+      {"id": "C", "text": "sbi.co.in.verify-login"},
+      {"id": "D", "text": "kyc"}
+    ],
+    "correct_answer": "B",
+    "explanation": "Read a web address right to left before the first single slash. `verify-login.top` is the registered domain; `sbi.co.in` is just a deceptive subdomain.",
+    "points": 10
+  },
+  {
+    "id": 4,
+    "lesson_id": 2,
+    "category": "phishing-site",
+    "difficulty": "intermediate",
+    "question": "Does a padlock icon (HTTPS) in the browser address bar guarantee a website is genuine?",
+    "options": [
+      {"id": "A", "text": "Yes, only verified banks can obtain HTTPS certificates"},
+      {"id": "B", "text": "No, HTTPS only encrypts the connection and phishing sites also use HTTPS"},
+      {"id": "C", "text": "Yes, if the URL also includes the word 'secure'"},
+      {"id": "D", "text": "Only on mobile browsers"}
+    ],
+    "correct_answer": "B",
+    "explanation": "HTTPS protects data in transit from eavesdropping, but attackers easily obtain free SSL certificates for phishing domains.",
+    "points": 15
+  },
+  {
+    "id": 5,
+    "lesson_id": 3,
+    "category": "upi",
+    "difficulty": "beginner",
+    "question": "When do you need to enter your UPI PIN?",
+    "options": [
+      {"id": "A", "text": "Both when sending and when receiving money"},
+      {"id": "B", "text": "Only when sending or authorizing outgoing money"},
+      {"id": "C", "text": "Whenever you scan a QR code to claim a refund"},
+      {"id": "D", "text": "To accept a collect request refund"}
+    ],
+    "correct_answer": "B",
+    "explanation": "Receiving money on UPI never requires entering your UPI PIN. Any prompt asking for your PIN is authorizing money leaving your account.",
+    "points": 10
+  },
+  {
+    "id": 6,
+    "lesson_id": 3,
+    "category": "qr",
+    "difficulty": "beginner",
+    "question": "A marketplace buyer sends a QR code and asks you to scan it and enter your PIN to receive an advance payment. What happens if you do?",
+    "options": [
+      {"id": "A", "text": "Money will be credited to your bank account"},
+      {"id": "B", "text": "Money will be debited from your account to the scammer"},
+      {"id": "C", "text": "Your UPI app converts it into a deposit"},
+      {"id": "D", "text": "Nothing happens unless you confirm twice"}
+    ],
+    "correct_answer": "B",
+    "explanation": "Scanning a payment QR code and entering your PIN sends money out of your bank account.",
+    "points": 10
+  },
+  {
+    "id": 7,
+    "lesson_id": 4,
+    "category": "bank",
+    "difficulty": "beginner",
+    "question": "A caller says they are from your bank and asks for the 6-digit OTP that just arrived so they can 'cancel' a fraudulent charge. What should you do?",
+    "options": [
+      {"id": "A", "text": "Read the OTP out quickly before it expires"},
+      {"id": "B", "text": "Share only the first three digits"},
+      {"id": "C", "text": "Hang up immediately and never share the OTP"},
+      {"id": "D", "text": "Ask them to verify your date of birth first, then share the OTP"}
+    ],
+    "correct_answer": "C",
+    "explanation": "Scammers trigger real payments or logins and trick you into reading the OTP aloud. Banks never ask for your OTP, PIN, or CVV.",
+    "points": 10
+  },
+  {
+    "id": 8,
+    "lesson_id": 4,
+    "category": "bank",
+    "difficulty": "intermediate",
+    "question": "What happens if a scammer convinces you to dial a USSD code like `*21*9876543210#`?",
+    "options": [
+      {"id": "A", "text": "It blocks spam calls on your SIM"},
+      {"id": "B", "text": "It forwards your incoming calls and voice OTPs to the scammer's number"},
+      {"id": "C", "text": "It checks your bank balance"},
+      {"id": "D", "text": "It upgrades your SIM to 5G"}
+    ],
+    "correct_answer": "B",
+    "explanation": "USSD codes such as `*21*<number>#` and `*401*<number>#` activate call forwarding, letting attackers intercept voice OTPs and bank verification calls.",
+    "points": 15
+  },
+  {
+    "id": 9,
+    "lesson_id": 5,
+    "category": "impersonation",
+    "difficulty": "intermediate",
+    "question": "A video caller wearing a uniform claims you are under 'digital arrest' and demands a transfer to a 'safe government account'. How should you respond?",
+    "options": [
+      {"id": "A", "text": "Stay on the video call and avoid telling family members"},
+      {"id": "B", "text": "Disconnect immediately—'digital arrest' is a scam and no authority demands money over video calls"},
+      {"id": "C", "text": "Transfer a small token amount to prove cooperation"},
+      {"id": "D", "text": "Share your Aadhaar and bank statement on camera"}
+    ],
+    "correct_answer": "B",
+    "explanation": "Law enforcement agencies never conduct arrests over video calls or ask citizens to transfer funds to 'clear' a case.",
+    "points": 15
+  },
+  {
+    "id": 10,
+    "lesson_id": 5,
+    "category": "impersonation",
+    "difficulty": "intermediate",
+    "question": "Why should you refuse if a caller claiming to be tech or bank support asks you to install AnyDesk or TeamViewer?",
+    "options": [
+      {"id": "A", "text": "Remote-access apps let scammers view your screen, read OTPs, and control your banking apps"},
+      {"id": "B", "text": "Because those apps use too much battery"},
+      {"id": "C", "text": "Only because they require Wi-Fi"},
+      {"id": "D", "text": "They are safe as long as you stay on speakerphone"}
+    ],
+    "correct_answer": "A",
+    "explanation": "Screen-sharing and remote-control apps give attackers live visibility into your OTPs, PIN entries, and banking sessions.",
+    "points": 15
+  },
+  {
+    "id": 11,
+    "lesson_id": 6,
+    "category": "fake-job",
+    "difficulty": "beginner",
+    "question": "Which sign almost always identifies a fake job offer or task scam?",
+    "options": [
+      {"id": "A", "text": "Asking candidates to pay a registration, training, or deposit fee before starting or withdrawing pay"},
+      {"id": "B", "text": "Listing the job on the company's official careers page"},
+      {"id": "C", "text": "Conducting structured interviews with hiring managers"},
+      {"id": "D", "text": "Sending emails from the company's verified corporate domain"}
+    ],
+    "correct_answer": "A",
+    "explanation": "Legitimate employers never ask job applicants to pay upfront fees or deposit money to unlock task earnings.",
+    "points": 10
+  },
+  {
+    "id": 12,
+    "lesson_id": 6,
+    "category": "fake-job",
+    "difficulty": "beginner",
+    "question": "In prepaid task scams, why do fraudsters pay a small amount like ₹150 for your first few tasks?",
+    "options": [
+      {"id": "A", "text": "Because the company has excess marketing budget"},
+      {"id": "B", "text": "To build false trust so you deposit much larger sums later"},
+      {"id": "C", "text": "To verify your tax bracket"},
+      {"id": "D", "text": "Because of automated payroll errors"}
+    ],
+    "correct_answer": "B",
+    "explanation": "Small early payouts are bait designed to convince victims the scheme is real before trapping large prepaid deposits.",
+    "points": 10
+  },
+  {
+    "id": 13,
+    "lesson_id": 7,
+    "category": "investment",
+    "difficulty": "beginner",
+    "question": "How should you evaluate a Telegram group promising 'guaranteed 300% returns in 30 days'?",
+    "options": [
+      {"id": "A", "text": "Invest a small amount if members post profit screenshots"},
+      {"id": "B", "text": "Avoid it—no legitimate market investment can guarantee fixed extraordinary returns"},
+      {"id": "C", "text": "Download their private APK app to test a demo"},
+      {"id": "D", "text": "Join only if they mention AI trading bots"}
+    ],
+    "correct_answer": "B",
+    "explanation": "Guaranteed high returns are a classic red flag for Ponzi or fake trading app scams, and group screenshots are easily fabricated.",
+    "points": 10
+  },
+  {
+    "id": 14,
+    "lesson_id": 7,
+    "category": "investment",
+    "difficulty": "beginner",
+    "question": "Where should you install banking, payment, or trading apps from?",
+    "options": [
+      {"id": "A", "text": "APK links shared inside WhatsApp or Telegram groups"},
+      {"id": "B", "text": "Only official app stores (Google Play Store / Apple App Store) after checking the official publisher"},
+      {"id": "C", "text": "Forwarded files from customer support callers"},
+      {"id": "D", "text": "Pop-up advertisements on websites"}
+    ],
+    "correct_answer": "B",
+    "explanation": "Side-loaded APK files from chat links frequently contain malware that steals SMS OTPs and banking credentials.",
+    "points": 10
+  }
+]

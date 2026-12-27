@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Create account | BAIT</title>
+  <meta name="description" content="Create your BAIT account and start building your digital fraud awareness.">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('bait_theme') || 'dark';
+        var dark = t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        if (localStorage.getItem('bait_token') || localStorage.getItem('bait_demo') === '1') location.replace('index.html');
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="auth">
+  <main class="auth">
+    <aside class="auth-aside">
+      <a class="brand" href="login.html"><span data-logo="40"></span><span class="brand-text"><strong>BAIT</strong><small>Cyber Safety &amp; Digital Fraud Awareness</small></span></a>
+      <div class="auth-pitch">
+        <h2>Build instincts that<br>scammers can't beat.</h2>
+        <ul class="auth-points">
+          <li><i data-icon="shield-check"></i><span>Personalised lessons that match your digital literacy level.</span></li>
+          <li><i data-icon="trending-up"></i><span>Track your awareness score and see where to improve.</span></li>
+          <li><i data-icon="lock"></i><span>Your analysis history stays private to your account.</span></li>
+        </ul>
+      </div>
+      <p class="muted small">BAIT never asks for your OTP, PIN or card details.</p>
+    </aside>
+
+    <section class="auth-panel">
+      <div class="auth-top"><button class="icon-btn" id="themeToggle" type="button" aria-label="Switch theme"></button></div>
+      <div class="auth-card card">
+        <a class="brand brand-compact auth-mobile-brand" href="login.html"><span data-logo="32"></span><strong>BAIT</strong></a>
+        <h1>Create your account</h1>
+        <p class="page-sub">It takes less than a minute.</p>
+
+        <div class="alert alert-error" id="formAlert" role="alert" hidden></div>
+
+        <form id="registerForm" novalidate>
+          <div class="field">
+            <label class="label" for="name">Full name</label>
+            <div class="input-wrap">
+              <span class="input-icon"><i data-icon="user" data-size="18"></i></span>
+              <input class="input has-icon" id="name" name="name" type="text" autocomplete="name" placeholder="Your name" maxlength="80" required>
+            </div>
+            <span class="field-error" id="nameError" role="alert"></span>
+          </div>
+          <div class="field">
+            <label class="label" for="email">Email address</label>
+            <div class="input-wrap">
+              <span class="input-icon"><i data-icon="mail" data-size="18"></i></span>
+              <input class="input has-icon" id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+            </div>
+            <span class="field-error" id="emailError" role="alert"></span>
+          </div>
+          <div class="field">
+            <label class="label" for="password">Password</label>
+            <div class="input-wrap">
+              <span class="input-icon"><i data-icon="lock" data-size="18"></i></span>
+              <input class="input has-icon has-action" id="password" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" required aria-describedby="pwHint">
+              <button class="input-action" type="button" id="togglePw" aria-label="Show password" aria-pressed="false"><i data-icon="eye" data-size="18"></i></button>
+            </div>
+            <div class="strength" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            <span class="hint" id="pwHint">Use 8+ characters with letters and numbers.</span>
+            <span class="field-error" id="passwordError" role="alert"></span>
+          </div>
+          <div class="field">
+            <label class="label" for="confirm">Confirm password</label>
+            <div class="input-wrap">
+              <span class="input-icon"><i data-icon="lock" data-size="18"></i></span>
+              <input class="input has-icon" id="confirm" name="confirm" type="password" autocomplete="new-password" placeholder="Repeat your password" required>
+            </div>
+            <span class="field-error" id="confirmError" role="alert"></span>
+          </div>
+          <label class="check">
+            <input type="checkbox" id="terms">
+            <span>I understand BAIT is an awareness tool and does not replace advice from my bank or the authorities.</span>
+          </label>
+          <span class="field-error" id="termsError" role="alert"></span>
+          <button class="btn btn-primary btn-lg btn-block" type="submit" id="submitBtn">Create account</button>
+        </form>
+
+        <p class="auth-switch">Already have an account? <a class="link" href="login.html">Sign in</a></p>
+      </div>
+    </section>
+  </main>
+
+  <div id="modalRoot"></div>
+  <div class="toast-stack" id="toastRoot" role="region" aria-label="Notifications" aria-live="polite"></div>
+
+  <script defer src="js/config.js"></script>
+  <script defer src="js/api.js"></script>
+  <script defer src="js/icons.js"></script>
+  <script defer src="js/app.js"></script>
+  <script defer src="js/auth.js"></script>
+</body>
+</html>

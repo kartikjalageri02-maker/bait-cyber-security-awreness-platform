@@ -1,0 +1,43 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: bait-postgres
+    environment:
+      POSTGRES_DB: bait_db
+      POSTGRES_USER: bait_user
+      POSTGRES_PASSWORD: bait_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - bait_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bait_user -d bait_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: bait-api
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ENVIRONMENT: production
+      SECRET_KEY: ${SECRET_KEY:-change-me-in-production-to-a-32-plus-char-random-secret}
+      DATABASE_URL: postgresql+psycopg://bait_user:bait_dev_password@postgres:5432/bait_db
+      REQUIRE_API_KEY: ${REQUIRE_API_KEY:-false}
+      CLIENT_API_KEYS: ${CLIENT_API_KEYS:-}
+      CALLER_INTEL_PROVIDER: ${CALLER_INTEL_PROVIDER:-none}
+      CALLER_INTEL_API_URL: ${CALLER_INTEL_API_URL:-}
+      CALLER_INTEL_API_KEY: ${CALLER_INTEL_API_KEY:-}
+      LLM_API_URL: ${LLM_API_URL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+    ports:
+      - "8000:8000"
+
+volumes:
+  bait_pgdata:

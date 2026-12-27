@@ -1,0 +1,27 @@
+# Environment & secrets
+.env
+backend/.env
+*.pem
+*.key
+
+# Local database & uploaded temp artifacts
+*.db
+*.sqlite
+*.sqlite3
+backend/bait.db
+uploads/
+backend/uploads/
+
+# Python caches & virtualenvs
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
